@@ -82,11 +82,17 @@ noindex: true
     <ul class="link-list">
       {%- for post in site.posts %}
       <li>
-        <a href="https://github.com/{{ site.repository }}/edit/main/{{ post.path }}" target="_blank" rel="noopener">{{ post.title }}</a>
-        <span class="muted">{{ post.date | date: '%Y年%-m月%-d日' }} — GitHub の編集画面が開きます。消すときは、そこで右上の「…」→「Delete file」</span>
+        <span class="post-meta">{{ post.date | date: '%Y年%-m月%-d日' }}</span>
+        <strong>{{ post.title }}</strong>
+        <span class="row-actions">
+          <a href="https://github.com/{{ site.repository }}/edit/main/{{ post.path }}" target="_blank" rel="noopener">直す</a>
+          <a href="https://github.com/{{ site.repository }}/blob/main/{{ post.path }}" target="_blank" rel="noopener">消す</a>
+        </span>
       </li>
       {%- endfor %}
     </ul>
+    <p class="muted">「直す」: GitHub の編集画面が開く → 直して「Commit changes…」→「Commit changes」。<br>
+    「消す」: GitHub の記事のファイルの画面が開く → 右上の「…」(点 3 つ)→「Delete file」→「Commit changes…」→「Commit changes」。</p>
   </section>
 
   <section class="section">
