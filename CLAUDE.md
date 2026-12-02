@@ -67,6 +67,14 @@ assets/blog/           記事の画像
 - GitHub Pages が対応していない Jekyll プラグインを足さない(足すならユーザーと相談。基本は足さない)
 - git の commit・push はユーザーに頼まれたときだけ
 
+## GitHub に送る(git)
+- このフォルダは git で `https://misoworksstudio@github.com/misoworksstudio/misoworks-site.git`(ブランチ `main`)とつないである(2026-12-02)。push すると GitHub Pages が自動で組み立てる
+- **commit・push はユーザーに「上げて」と頼まれたときだけ。** 送る前に下の「動作確認」(build と check)を通す。送ったあと、GitHub Actions の結果と公開ページを確かめて報告する
+  - 結果は `https://api.github.com/repos/misoworksstudio/misoworks-site/actions/runs?per_page=1`(公開のリポジトリなのでログインなしで読める)。失敗したら `check-runs/<job id>/annotations` にエラーの文が出る
+- **送るアカウントは必ず misoworksstudio。** この PC の GitHub CLI(`gh`)は、MisoWorks とは別の個人のアカウントでログインしているので、**`gh` で push・リポジトリ操作をしない**。push は git だけで行う(リモートの URL に `misoworksstudio@` を入れてあるので、Git Credential Manager が MisoWorks の資格情報を使う)
+- 作者の名前とメールは、このリポジトリだけの設定で `MisoWorks` / `363983917+misoworksstudio@users.noreply.github.com`(GitHub の非公開用アドレス)。個人の名前・メールを使わない
+- ユーザーが GitHub の画面で直接直したと言ったら、先に `git pull` してから作業する
+
 ## 動作確認(直したら毎回)
 この PC には Ruby / Jekyll がないので、Jekyll をまねた `_tools/preview.py`(Python)で組み立てて確かめる。
 1. 一時フォルダ(スクラッチパッド)に Python の venv を作り、`python-liquid markdown pyyaml` を入れる(見た目の確認には `playwright` も。ブラウザは `channel="msedge"` で PC の Edge を使う)
