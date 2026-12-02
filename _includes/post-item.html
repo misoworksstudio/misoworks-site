@@ -1,0 +1,14 @@
+{%- comment -%}
+  記事の一覧の 1 行。使う前に for などで変数 post に記事を入れておく。
+  要約も出したいときは、先に assign で変数 show_summary に true を入れる。
+{%- endcomment -%}
+<li class="post-item">
+  <p class="post-meta">
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y年%-m月%-d日' }}</time>
+    {%- if post.category %}<span class="sep">·</span>{{ post.category }}{% endif %}
+  </p>
+  <a class="post-item__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  {%- if show_summary and post.summary %}
+  <p class="post-item__summary">{{ post.summary }}</p>
+  {%- endif %}
+</li>

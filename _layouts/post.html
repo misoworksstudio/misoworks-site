@@ -1,28 +1,33 @@
 ---
 layout: default
 ---
-<div class="container container--narrow">
-  <p class="breadcrumb"><a href="{{ '/blog/' | relative_url }}">&larr; ブログ一覧</a></p>
-  <article class="prose-card">
+<div class="container">
+  <article>
     <header class="post-header">
       <p class="post-meta">
         <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time>
-        {%- if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
+        {%- if page.category %}<span class="sep">·</span>{{ page.category }}{% endif %}
       </p>
-      <h1 class="page-title">{{ page.title }}</h1>
-      {%- if page.summary %}<p class="post-summary">{{ page.summary }}</p>{% endif %}
+      <h1 class="post-title">{{ page.title }}</h1>
     </header>
     <div class="prose">
 {{ content }}
     </div>
   </article>
 
+  {%- if page.previous or page.next %}
   <nav class="post-nav" aria-label="前後の記事">
-    {%- if page.previous %}
-    <a class="post-nav__link" href="{{ page.previous.url | relative_url }}"><span>前の記事</span>{{ page.previous.title }}</a>
-    {%- endif %}
-    {%- if page.next %}
-    <a class="post-nav__link post-nav__link--next" href="{{ page.next.url | relative_url }}"><span>次の記事</span>{{ page.next.title }}</a>
-    {%- endif %}
+    <div>
+      {%- if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}"><span>&larr; 前の記事</span>{{ page.previous.title }}</a>
+      {%- endif %}
+    </div>
+    <div class="post-nav__next">
+      {%- if page.next %}
+      <a href="{{ page.next.url | relative_url }}"><span>次の記事 &rarr;</span>{{ page.next.title }}</a>
+      {%- endif %}
+    </div>
   </nav>
+  {%- endif %}
+  <p class="more post-back"><a href="{{ '/blog/' | relative_url }}">記事の一覧へ</a></p>
 </div>

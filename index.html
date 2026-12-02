@@ -2,48 +2,36 @@
 layout: default
 description: 個人で Android ゲームを作っている MisoWorks の公式サイト。リリースしたアプリとブログを載せています。
 ---
-<section class="hero">
-  <div class="container">
-    <h1 class="hero__title">{{ site.hero.title }}</h1>
-    <p class="hero__text">{{ site.hero.text }}</p>
-  </div>
-</section>
+<div class="container">
+  <h1 class="visually-hidden">MisoWorks</h1>
 
-<section class="section" aria-labelledby="apps-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="apps-title">リリースしたアプリ</h2>
-      <a class="section-more" href="{{ '/apps/' | relative_url }}">すべて見る</a>
-    </div>
-    <div class="app-list">
-      {%- for app in site.data.apps %}
-      {% include app-card.html %}
-      {%- endfor %}
-    </div>
-  </div>
-</section>
+  <section class="section intro">
+    <p>{{ site.hero.text }}</p>
+  </section>
 
-<section class="section" aria-labelledby="blog-title">
-  <div class="container container--narrow">
-    <div class="section-head">
-      <h2 class="section-title" id="blog-title">ブログ最新記事</h2>
-      <a class="section-more" href="{{ '/blog/' | relative_url }}">一覧へ</a>
-    </div>
+  <section class="section" aria-labelledby="apps-title">
+    <h2 class="section-title" id="apps-title">リリースしたアプリ</h2>
+    {%- for app in site.data.apps %}
+    {% include app-card.html %}
+    {%- endfor %}
+  </section>
+
+  <section class="section" aria-labelledby="blog-title">
+    <h2 class="section-title" id="blog-title">ブログの最新記事</h2>
     {%- if site.posts.size > 0 %}
-    <div class="post-list">
+    <ul class="post-list">
       {%- for post in site.posts limit: 3 %}
-      {% include post-card.html %}
+      {% include post-item.html %}
       {%- endfor %}
-    </div>
+    </ul>
+    <p class="more"><a href="{{ '/blog/' | relative_url }}">記事の一覧へ</a></p>
     {%- else %}
     <p class="empty">まだ記事がありません。</p>
     {%- endif %}
-  </div>
-</section>
+  </section>
 
-<section class="section" aria-labelledby="sns-title">
-  <div class="container container--narrow">
+  <section class="section" aria-labelledby="sns-title">
     <h2 class="section-title" id="sns-title">SNS</h2>
     {% include sns-links.html %}
-  </div>
-</section>
+  </section>
+</div>

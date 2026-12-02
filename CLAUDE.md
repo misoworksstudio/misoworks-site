@@ -23,12 +23,12 @@ _config.yml            設定(url の TODO・トップの紹介文 hero・OGP �
 _data/apps.yml         アプリのデータ(名前・説明・特徴・アイコン・スクショ・Play の URL・状態・ポリシーの URL)
 _data/links.yml        SNS とメールアドレス
 _data/categories.yml   ブログのカテゴリ(お知らせ / 開発日誌)と一覧ページの URL
-_layouts/              default(外枠)/ page(文章のカード)/ post(記事)/ app(アプリ紹介)/ blog-list(記事一覧)
-_includes/             head(title・description・OGP)/ header / footer / app-card / post-card / play-button / sns-links
+_layouts/              default(外枠)/ page(文章のページ)/ post(記事)/ app(アプリ紹介)/ blog-list(記事一覧)
+_includes/             head(title・description・OGP)/ header / footer / app-card(アプリの紹介)/ post-item(記事の一覧の 1 行)/ play-button / sns-links
 _posts/                ブログ記事(YYYY-MM-DD-英字slug.md)
 _templates/blog-post.md  記事のひな形(_ で始まるので公開されない)
 _tools/preview.py      下見用の道具(下の「動作確認」)
-index.html             トップ(ヒーロー・アプリ・最新記事 3 件・SNS)
+index.html             トップ(短い紹介文・アプリ・最新記事 3 件・SNS)
 apps/index.html        アプリ一覧 / apps/<id>.md … アプリ紹介(front matter の app_id だけ。中身は apps.yml)
 blog/index.html        記事一覧 / blog/news/・blog/devlog/ … カテゴリ別の一覧(filter_category)
 links/index.html       リンク集
@@ -49,11 +49,16 @@ assets/blog/           記事の画像
 - Google Play の URL が開けない(未公開)アプリは `status: coming_soon` にする(ボタンが「近日公開」になり、リンク切れを出さない)
 
 ## デザイン(決定済み)
-- 黒基調。真っ黒 `#000` は使わない。背景 `#121417`、カード `#1E2126`、文字 `#F2F2F2`、補助文字はグレー `#A2A9B2`
-- アクセントはミントグリーン `#7FE7C4` の 1 色だけ(リンク・ボタン・見出しの飾り)。ほかの色を足さない
-- Google Play のボタン(`.btn-play`)を各アプリでいちばん目立たせる。押せるところは高さ 44px 以上
-- ブログ記事はカードの中、行間 1.95・文字 17px。ロゴは文字だけの「**Miso**Works」(画像のロゴは作らない)
+- **シンプルな個人ブログの形**(2026-12-02 ユーザー「AI 感をなくしたシンプルなブログサイト風」)。全ページ幅 700px の 1 列。大きなヒーロー・見出しの色の棒・光る影・丸すぎる角・何でもカードで囲む、はやめた。飾りは細い線と余白だけ
+- **ダーク / ライトの両方**。端末の設定(`prefers-color-scheme`)に自動で合わせる。切り替えボタンはなし(JavaScript を使わないため。ユーザー決定)。色は `style.css` の先頭の 2 つのかたまりだけで決める
+  - ダーク: 背景 `#121417`(真っ黒 `#000` は使わない)・文字 `#F2F2F2`・補助 `#9CA3AC`・リンク `#7FE7C4`
+  - ライト: 背景 `#FAFAF8`・文字 `#1D2024`・補助 `#5E656E`・リンク `#0B7A5C`(白地でミントは読みにくいので濃い緑)
+- アクセントはミントグリーンの系統だけ。リンクと Google Play のボタンにだけ使う。ほかの色を足さない
+- Google Play のボタン(`.btn-play`、ミント地 `#7FE7C4`)を各アプリでいちばん目立たせる。押せるところは高さ 44px 以上
+- 記事はカードで囲まない(ユーザー決定)。読みやすさは行間 1.95・文字 17px・幅 700px で保つ。見出しは `word-break: auto-phrase` で言葉の切れ目で折り返す
+- ロゴは文字だけの「**Miso**Works」(画像のロゴは作らない)
 - 他者の素材・キャラクターは使わない
+- 見た目を変えたら、ダークとライトの両方で確かめる(Playwright の `color_scheme`)
 
 ## 使っていない技術・やってはいけないこと
 - Node.js 系(React / Next.js / Astro / Vite / npm のビルド)は使わない
@@ -68,5 +73,6 @@ assets/blog/           記事の画像
 2. `python _tools/preview.py build <出力先>` → `check <出力先>`(サイト内のリンク切れを調べる)→ `serve <出力先>`(http://localhost:8000/misoworks-site/)
 3. Playwright で 375px 幅と 1280px 幅を撮り、横のはみ出しがないか・読みやすいかを見る(Edge の `--headless --window-size` は最小の幅があり 375px にならないので使わない)
 - preview.py はこのサイトで使っている Liquid の書き方だけに対応している。**新しい書き方(フィルター・タグ)を使ったら、preview.py にも足すか、本物の GitHub Pages で確かめる**
+- **`{% comment %}` の中に `{% … %}` や `{{ … }}` を書かない**(GitHub Pages の Jekyll は comment の中も読むので、`for` などがあると組み立てが失敗する。2026-12-02 に実際に失敗した。preview.py は見つけたら止まる)
 - `{% include %}` は引数なしで使う(先に `assign` で変数を決める。preview.py が引数つきの include に対応していないため)
 - 外へのリンク(Google Play など)は curl で開けるか確かめる

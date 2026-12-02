@@ -1,6 +1,6 @@
 {%- comment -%}
-  Google Play へのボタン。使う前に {% assign app = ... %} でアプリを決めておく。
-  大きいボタンにしたいときは、先に {% assign play_size = "large" %} を書く。
+  Google Play へのボタン。使う前に assign で変数 app にアプリを入れておく。
+  大きいボタンにしたいときは、先に assign で変数 play_size に "large" を入れる。
 {%- endcomment -%}
 {%- if app.status == "released" and app.google_play_url -%}
 <a class="btn-play{% if play_size == 'large' %} btn-play--large{% endif %}" href="{{ app.google_play_url }}" target="_blank" rel="noopener">

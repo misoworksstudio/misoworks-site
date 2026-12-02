@@ -1,12 +1,12 @@
 <footer class="site-footer">
   <div class="container">
-    <ul class="footer-sns">
+    <p class="footer-nav">
       {%- for s in site.data.links.sns %}
-      <li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a></li>
+      <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
       {%- endfor %}
-    </ul>
-    <p class="footer-mail">お問い合わせ: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a></p>
-    <p class="footer-links"><a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a></p>
-    <p class="copyright">&copy; {{ site.time | date: '%Y' }} MisoWorks</p>
+      <a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>
+    </p>
+    <p>お問い合わせ: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a></p>
+    <p>&copy; {{ site.time | date: '%Y' }} MisoWorks</p>
   </div>
 </footer>

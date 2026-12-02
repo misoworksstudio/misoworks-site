@@ -19,8 +19,7 @@ baseurl: "/misoworks-site"
 
 # --- トップページの紹介文 ------------------------------------
 hero:
-  title: "MisoWorks"
-  text: "個人でAndroidゲームを作っています。"   # TODO: 紹介文を本番の文に差し替える
+  text: "個人でAndroidゲームを作っています。"   # TODO: 紹介文を本番の文に差し替える(1〜2 文)
 
 # --- 共通の画像 ----------------------------------------------
 og_image: /assets/images/ogp.png   # TODO: SNS 用の画像(1200×630)を差し替える

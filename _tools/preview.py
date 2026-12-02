@@ -144,6 +144,11 @@ def build(out):
 
     def render_page(page, body, ext):
         text = inline_includes(body)
+        # 本物の Jekyll(Liquid 4)は comment の中の {% … %} も読んでしまい、for などがあると組み立てが失敗する
+        # (2026-12-02 に一度失敗した)。python-liquid はここを読み飛ばすので、自分で調べて止める
+        for m in re.finditer(r"{%-?\s*comment\s*-?%}(.*?){%-?\s*endcomment\s*-?%}", text, re.S):
+            if "{%" in m.group(1) or "{{" in m.group(1):
+                raise RuntimeError(f"comment の中に Liquid の書き方がある({page.get('url')}): " + m.group(1).strip()[:80])
         content = env.parse(text).render({"site": site, "page": page})
         if ext in ("md", "markdown"):
             content = render_md(content)
