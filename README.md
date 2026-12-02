@@ -164,7 +164,7 @@ GitHub Pages という無料のしくみで公開します。サイトの組み�
 | 画像 | 場所 | 大きさ |
 |---|---|---|
 | SNS 用の画像(OGP) | `assets/images/ogp.png` | 1200×630(ハブの `ブランド\` のロゴから作った) |
-| ブラウザのタブの小さなアイコン | `assets/images/favicon.png` | 64×64(MisoWorks のアカウントのアイコン) |
+| ブラウザのタブの小さなアイコン | `assets/images/favicon.ico`(16・32・48 入り)と `favicon.png`(32×32) | 「M」1 文字・黒地に白(小さくても読めるように。元はハブの `ブランド\アイコンとバナー\favicon\`。作り直すときは `ブランド\make_icons.py`) |
 | スマホのホーム画面のアイコン | `assets/images/apple-touch-icon.png` | 180×180(同じ) |
 
 - 同じ名前・同じ形式(PNG)で上書きすれば、ほかは直さなくて大丈夫です
