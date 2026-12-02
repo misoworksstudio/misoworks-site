@@ -63,7 +63,8 @@ def main(mark):
                 print(f"  [要確認] apps.yml の screenshots は {len(app.get('screenshots') or [])} 枚。{len(shots)} 枚に合わせて直す")
 
         # 原本の変更の確認
-        for key, label in (("store_text", "ストアの説明文"), ("privacy_policy", "プライバシーポリシーの原本")):
+        for key, label in (("store_text", "ストアの説明文"), ("privacy_policy", "プライバシーポリシーの原本(日本語)"),
+                           ("privacy_policy_en", "プライバシーポリシーの原本(英語)")):
             if not src.get(key):
                 continue
             h = digest(os.path.join(game, src[key]))

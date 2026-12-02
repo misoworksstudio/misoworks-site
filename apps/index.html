@@ -7,7 +7,9 @@ description: MisoWorks がリリースした Android ゲームの一覧です。
   <h1 class="page-title">アプリ</h1>
   <section class="section">
     {%- for app in site.data.apps %}
+    {%- unless app.listed == false %}
     {% include app-card.html %}
+    {%- endunless %}
     {%- endfor %}
   </section>
 </div>

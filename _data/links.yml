@@ -4,25 +4,31 @@
 # 使われている場所: 全ページのフッター・トップページの SNS コーナー・
 #                   リンクページ・プライバシーポリシーの問い合わせ先
 #
-# SNS を増やすとき: 「- name:」から 4 行をまるごとコピーして、下に足す
-# SNS を消すとき:   その 4 行を消す
+# SNS を増やすとき: 「- id:」から 5 行をまるごとコピーして下に足し、go/ フォルダにも中継のページを足す(Claude Code に頼む)
+# SNS をやめるとき: その 5 行を消す。go/ の中継のページは消さない(ゲームの中のボタンが、サイトのトップへ移るようになる)
+#
+# id … 中継のページの URL(/go/<id>/)に使う名前。ゲームの中のボタンに入っているので、絶対に変えない
+#      アカウント名(url・handle)が変わったときは、url と handle だけを直す → 全部のゲームのボタンの行き先も変わる
 
 # 連絡先のメールアドレス
 email: misoworks.studio@gmail.com
 
 # SNS(上から順に表示されます)
 sns:
-  - name: X
+  - id: x
+    name: X
     url: https://x.com/misoworksstudio
     handle: "@misoworksstudio"
     description: 新作やアップデートのお知らせ
 
-  - name: Instagram
+  - id: instagram
+    name: Instagram
     url: https://www.instagram.com/misoworks.studio/
     handle: "@misoworks.studio"
     description: ゲームの画面や短い動画
 
-  - name: note
+  - id: note
+    name: note
     url: https://note.com/misoworksstudio
     handle: misoworksstudio
     description: 開発の記事やお知らせ

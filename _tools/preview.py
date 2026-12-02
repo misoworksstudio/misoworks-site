@@ -110,8 +110,11 @@ def build(out):
     config = yaml.safe_load(read(os.path.join(ROOT, "_config.yml")))
     baseurl = (config.get("baseurl") or "").strip("/")
     dest = os.path.join(out, baseurl)
-    if os.path.isdir(out):
-        shutil.rmtree(out)
+    # 出力先の中身だけを消す(フォルダそのものは残す。serve で使っている最中でも組み立て直せるように)
+    os.makedirs(out, exist_ok=True)
+    for name in os.listdir(out):
+        p = os.path.join(out, name)
+        shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     os.makedirs(dest)
     env = make_env(config)
 

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{%- comment -%}
+  SNS の中継のページ(/go/〇〇/)。ゲームの中のボタンはここを開き、_data/links.yml の今の URL へすぐ移る。
+  ページのファイルに sns(links.yml の id)を書く。その SNS がなくなっていたら、サイトのトップへ移る。
+{%- endcomment -%}
+{%- assign s = site.data.links.sns | where: "id", page.sns | first -%}
+{%- if s -%}
+  {%- assign target = s.url -%}
+  {%- assign label = s.name -%}
+{%- else -%}
+  {%- assign target = '/' | absolute_url -%}
+  {%- assign label = 'MisoWorks のサイト' -%}
+{%- endif %}
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<link rel="canonical" href="{{ target }}">
+<title>{{ label }} へ移動します | MisoWorks</title>
+<style>
+  body { margin: 0; padding: 40px 20px; font-family: system-ui, sans-serif; background: #121417; color: #F2F2F2; }
+  a { color: #7FE7C4; }
+  @media (prefers-color-scheme: light) { body { background: #FAFAF8; color: #1D2024; } a { color: #0B7A5C; } }
+</style>
+</head>
+<body>
+<p>{{ label }} へ移動します。自動で移らないときは、<a href="{{ target }}">こちら</a>を押してください。</p>
+</body>
+</html>

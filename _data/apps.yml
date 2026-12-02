@@ -18,12 +18,14 @@
 #   google_play_url … Google Play のページの URL
 #   status          … released(公開中)/ coming_soon(近日公開)
 #   privacy_url     … プライバシーポリシーのページ(サイト内なら / から始める)
+#   listed          … false にすると、トップとアプリ一覧に出さない(ポリシーのページだけ先に作るとき。公開の準備ができたら消す)
 #   source          … ゲームのフォルダとの連携(サイトには出ない。_tools/sync_from_games.py が読む)
 #     folder          … E:\ゲーム開発\ の下のゲームのフォルダ名
 #     icon            … ストア用アイコンの場所(フォルダからの相対パス)
 #     screenshots     … ストア用スクリーンショットのフォルダ(日本語版)。名前の順にコピーする
 #     store_text      … ストアの説明文(description を直すときの元。食い違わないようにする)
-#     privacy_policy  … プライバシーポリシーの原本(サイト版 privacy/<id>.md の元)
+#     privacy_policy  … プライバシーポリシーの原本(日本語。サイト版 privacy/<id>.md の元)
+#     privacy_policy_en … プライバシーポリシーの原本(英語。サイト版の後半の English の元)
 
 - id: pure-blocks
   name: Pure Blocks
@@ -62,3 +64,19 @@
     screenshots: docs/store_listing/screenshots/ja
     store_text: docs/store_listing/ja.md
     privacy_policy: docs/privacy_policy.md
+    privacy_policy_en: docs/privacy_policy_en.md
+
+# Monochro: 公開の準備中(2026-12-04 から)。ポリシーのページだけ先に作った(アプリの中と Play Console の URL を、最初からサイト版にするため)。
+# スクリーンショット・説明ができたら、listed: false を消し、tagline・description・features・screenshots を足し、apps/monochro.md を作る
+- id: monochro
+  name: Monochro
+  listed: false
+  icon: /assets/apps/monochro/icon.png
+  google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.monochro   # パッケージ名は仮。確定したら直す
+  status: coming_soon
+  privacy_url: /privacy/monochro/
+  source:
+    folder: Monochro
+    icon: docs/store_listing/icon_512.png
+    privacy_policy: docs/privacy_policy.md
+    privacy_policy_en: docs/privacy_policy_en.md

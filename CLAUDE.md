@@ -39,6 +39,7 @@ blog/index.html        記事一覧 / blog/news/・blog/devlog/ … カテゴリ
 links/index.html       リンク集
 privacy/index.md       共通のプライバシーポリシー / privacy/<id>.md … アプリごと
 404.html
+go/<sns の id>.html  SNS の中継のページ(/go/x/ など。ゲームの中の SNS ボタンが開く。行き先は links.yml。_layouts/redirect.html)
 assets/css/style.css   見た目(色は :root の変数)
 assets/apps/<id>/      アプリのアイコンとスクリーンショット
 assets/images/         OGP・favicon・apple-touch-icon
@@ -52,6 +53,10 @@ assets/blog/           記事の画像
 - アプリの説明(`description`・`features`)は、ストアの説明文(`source.store_text`)と食い違わないようにする。ストアの文に古い・誤った表現がある(ゲームの `作業状況.md` に直す予定が書いてある)ときは、サイトは正しいほうに合わせる
 - ゲームのフォルダには書き込まない(上の「場所と範囲」)
 - 記事の URL の形(`permalink`)と、アプリの `id` は変えない(貼られたリンクが切れる)
+- **ゲームの中に入っている URL は、絶対に変えない・消さない**: `/privacy/<id>/`・`/apps/`・`/go/<sns の id>/`。アップデートしない人のアプリに何年も残る。SNS の行き先を変えるときは `links.yml` の url だけを直す(id は変えない)。SNS をやめても `go/` のページは消さない(サイトのトップへ移る)
+- ポリシーのページは日本語(原本)の下に英語(`source.privacy_policy_en`)を並べる。ゲームが多言語なので英語は必須
+- 公開の準備中のアプリは `listed: false`(トップとアプリ一覧に出さず、ポリシーのページだけ先に出す)
+- 発信全体の方針(サイト・SNS・ゲームの中のリンクのつながり方)は、ハブの `共通の資料\発信の運用方針.md`
 - Google Play の URL が開けない(未公開)アプリは `status: coming_soon` にする(ボタンが「近日公開」になり、リンク切れを出さない)
 
 ## デザイン(決定済み)

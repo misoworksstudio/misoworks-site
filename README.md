@@ -121,8 +121,17 @@ GitHub Pages という無料のしくみで公開します。サイトの組み�
 **`_data/links.yml` だけを直します。** フッター・トップページ・リンクのページ・プライバシーポリシーの問い合わせ先に、全部まとめて反映されます。
 
 - メールアドレス: `email:` の行
-- SNS: `sns:` の下の 4 行のかたまり(name・url・handle・description)
-  - 増やすときは、4 行のかたまりをコピーして下に足す。消すときは 4 行を消す
+- SNS: `sns:` の下の 5 行のかたまり(id・name・url・handle・description)
+  - アカウント名が変わったら、`url` と `handle` だけを直す。**`id` は絶対に変えない**(ゲームの中の SNS ボタンが使っている)
+  - 増やす・やめるときは Claude Code に頼む(中継のページもいっしょに作る・残すため)
+
+### ゲームの中の SNS ボタンと「中継のページ」
+- ゲームの中の SNS ボタンは、SNS を直接開かずに、このサイトの中継のページを開きます
+  - X: https://misoworksstudio.github.io/misoworks-site/go/x/
+  - Instagram: https://misoworksstudio.github.io/misoworks-site/go/instagram/
+  - note: https://misoworksstudio.github.io/misoworks-site/go/note/
+- 中継のページは、`links.yml` に書いてある今の URL へすぐ移ります。だから SNS のアカウント名が変わっても、`links.yml` を直すだけで、**アップデートしていない古いアプリのボタンも新しい行き先になります**
+- `go/` フォルダのファイルは消さない・名前を変えない
 - Google Play の URL は、アプリごとに `_data/apps.yml` の `google_play_url`
 
 ---
@@ -159,8 +168,14 @@ GitHub Pages という無料のしくみで公開します。サイトの組み�
 - 原本が変わると、`python _tools/sync_from_games.py` が「サイト版を直す必要あり」と知らせます。Claude Code に「ポリシーをサイトに反映して」と頼めば、写して確かめます
 - サイトに解析ツールやフォームなどを足すときは、共通のページも必ず直す
 
-### note 版からの引っ越しの順番(まだ途中)
-1. ✅ サイト版の本文を書き終えた(2026-12-02。note 版と同じ内容)
+### ゲームごとのページ
+| ゲーム | ページ | アプリの中・Play Console の URL |
+|---|---|---|
+| Pure Blocks | `/privacy/pure-blocks/` | まだ note 版。公開後の最初のアップデートで切り替える(下の順番) |
+| Monochro | `/privacy/monochro/`(2026-12-02 に先に作った。アプリの一覧には、公開の準備ができるまで出さない) | **最初のアップロードの前に**、アプリの中(`scripts/app_config.gd`)と Play Console をサイト版にする(Monochro のフォルダで頼む) |
+
+### Pure Blocks の note 版からの引っ越しの順番(まだ途中)
+1. ✅ サイト版の本文を書き終えた(2026-12-02。note 版と同じ内容。日本語と英語)
 2. Play Console の「プライバシーポリシーの URL」を、サイト版(https://misoworksstudio.github.io/misoworks-site/privacy/pure-blocks/)に変える。アプリの中の設定画面から開くリンクも、次のアップデートで変える(Pure Blocks のフォルダで Claude Code に頼む)
 3. **note 版はしばらく消さない。** note 版の一番上に「新しい場所はこちら」とサイト版へのリンクを書く
 4. 全部切り替わったら、`privacy/pure-blocks.md` の「同じ内容を note でも公開しています」の段落を消してよい

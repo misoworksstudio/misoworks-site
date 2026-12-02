@@ -1,6 +1,6 @@
 ---
 # Pure Blocks のプライバシーポリシー
-# ★原本は PureBlocks\docs\privacy_policy.md(note 版も同じ内容)。中身はそこから写したもので、ここで勝手に書き足さない。
+# ★原本は PureBlocks\docs\privacy_policy.md(日本語)と privacy_policy_en.md(英語)。note 版も同じ内容。中身はそこから写したもので、ここで勝手に書き足さない。
 #   原本が変わったら、python _tools/sync_from_games.py が知らせるので、同じように直してから --mark-synced する。
 #   広告・データの収集・外部サービスについて、原本と違うことは絶対に書かない。
 # アプリを増やすときは、このファイルをコピーして title・permalink・description・app_id を書き換え、本文をそのアプリの原本から写す。
@@ -15,7 +15,8 @@ description: スマートフォン向けゲームアプリ「Pure Blocks」の�
   移行期間: Play Console とアプリの中のプライバシーポリシーの URL は、まだ note 版を指している。
   このページに切り替えたら、下の「note でも公開しています」の段落は消してよい(note 版は、しばらく残しておく)。
 -->
-<p class="notice">同じ内容を note でも公開しています: <a href="https://note.com/misoworksstudio/n/na3d6340e6c7b" target="_blank" rel="noopener">note 版のプライバシーポリシー</a></p>
+<p class="notice">同じ内容を note でも公開しています: <a href="https://note.com/misoworksstudio/n/na3d6340e6c7b" target="_blank" rel="noopener">note 版のプライバシーポリシー</a><br>
+English version: <a href="#english">Pure Blocks Privacy Policy (English)</a></p>
 
 MisoWorks(以下「運営者」)は、スマートフォン向けゲームアプリ「Pure Blocks」(以下「本アプリ」)における利用者の情報の取り扱いについて、以下のとおり定めます。
 
@@ -82,5 +83,77 @@ Google による情報の取り扱いについては、以下をご覧くださ�
 - 連絡先: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a>
 
 制定日: 2026 年 11 月 10 日
+
+<hr>
+
+<h2 id="english">Pure Blocks Privacy Policy (English)</h2>
+
+<!-- 元: PureBlocks\docs\privacy_policy_en.md(日本語版が原本。内容をそろえる) -->
+
+MisoWorks (the "Operator") sets out below how users' information is handled in the smartphone game app "Pure Blocks" (the "App").
+
+### 1. Information the App stores on your device
+
+The App stores game progress information on your device, such as your high score, settings (sound effects and vibration on/off), whether you have purchased ad removal, and the number of times you have played. This information is not sent to the Operator's servers. It is deleted when you uninstall the App.
+
+The App has no registration or login feature, and you are never asked to enter your name, email address, phone number or similar information.
+
+### 2. Information collected by external services
+
+The App uses the external services below. Through these services, the information described below may be collected automatically and sent to the provider of each service (Google LLC).
+
+#### (1) Ad delivery (Google AdMob)
+
+The App uses Google AdMob to display ads.
+
+- Information collected: advertising ID (the Android advertising identifier), IP address, device information such as device model, OS and language, and how ads are displayed and tapped
+- Purposes of use: delivering ads, managing the number of times ads are shown, preventing fraud, measuring ad effectiveness, and (where you have given consent) showing ads matched to your interests
+
+For how Google handles information, please see the following.
+
+- [Google Privacy Policy](https://policies.google.com/privacy)
+- [How Google uses information from sites or apps that use Google's services](https://policies.google.com/technologies/partner-sites)
+
+#### (2) Usage analytics (Google Analytics for Firebase)
+
+The App uses Google Analytics for Firebase to improve the game.
+
+- Information collected: an identifier assigned to each app installation, device model, OS and language, approximate region, and how the App is used (when it is launched, the number and length of plays, scores, the number of ads watched, changes to settings, and so on)
+- Purposes of use: to understand statistically whether the App continues to be played and which features are used, in order to improve the App
+
+The collected information is used for statistical analysis and is not used to identify individuals. For how Firebase handles information, please see [Firebase privacy and security](https://firebase.google.com/support/privacy).
+
+#### (3) In-app purchases (Google Play)
+
+Purchases of ad removal are made through Google Play's payment service. Payment information such as credit card details is managed by Google, and the Operator does not obtain it. The Operator uses only the information on whether ad removal has been purchased.
+
+### 3. Ad personalization and consent
+
+For users in the European Economic Area (EEA), the United Kingdom, Switzerland and other regions where consent is required by law, the App asks for your consent to the use of information for ads and analytics. You can change your choice at any time from "Privacy settings" on the App's settings screen (this button is shown only to users in regions where consent is required).
+
+You can also reset or delete your advertising ID from your device's settings (for example, Android "Settings" → "Privacy" → "Ads"; the location varies depending on the device and Android version).
+
+### 4. Retention period and deletion
+
+- Information stored on your device is deleted when you uninstall the App.
+- Information collected by Google Analytics for Firebase is automatically deleted after the retention period set by the Operator (2 months).
+- If you would like the information collected about you to be deleted, please contact us using the contact details in Section 7.
+
+### 5. Children's use
+
+The App is not primarily directed at children under 13.
+
+### 6. Changes to this Privacy Policy
+
+The Operator may change this policy as necessary. If we make a change, we will announce it on this page.
+
+### 7. Contact
+
+For inquiries about this policy, please contact:
+
+- Operator: MisoWorks
+- Contact: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a>
+
+Effective date: November 10, 2026
 
 <p class="back-link"><a href="{{ '/privacy/' | relative_url }}">&larr; MisoWorks のプライバシーポリシー(共通)へ</a></p>
