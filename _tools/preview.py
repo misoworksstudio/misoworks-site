@@ -135,7 +135,7 @@ def build(out):
         y, mo, d, slug, ext = m.groups()
         date = dt.datetime(int(y), int(mo), int(d), tzinfo=JST)
         url = config["permalink"].replace(":year", y).replace(":month", mo).replace(":day", d).replace(":title", slug)
-        post = dict(fm or {}, date=date, url=url, _body=body, _ext=ext, _src=name)
+        post = dict(fm or {}, date=date, url=url, path="_posts/" + name, _body=body, _ext=ext, _src=name)
         posts.append(post)
     posts.sort(key=lambda p: p["date"], reverse=True)
     for i, p in enumerate(posts):

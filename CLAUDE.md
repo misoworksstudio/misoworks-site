@@ -18,7 +18,8 @@ MisoWorks(個人の Android ゲーム開発ブランド)の公式サイト。目
 - **GitHub Pages + Jekyll**(GitHub Pages の標準の Jekyll。プラグインは使っていない)。ビルドは GitHub が自動で行う。Gemfile も GitHub Actions のワークフローもない
 - リポジトリ名 `misoworks-site`、URL は `https://<アカウント名>.github.io/misoworks-site/`(独自ドメインなし)
 - アカウント名に依存するのは `_config.yml` の `url` だけ(OGP と canonical の絶対 URL 用)。**サイト内のリンク・画像は必ず `relative_url` フィルターを通す**(`baseurl: /misoworks-site` が付く)。`/` で始まる生のパスを HTML に直書きしない
-- JavaScript は使っていない。Web フォントも使っていない(システムフォント)。CSS は `assets/css/style.css` の 1 枚だけ
+- JavaScript は使っていない(例外は運営者用の「書く画面」`write/index.html` だけ。ページの中に書いた小さなスクリプト。外部のライブラリは使わない)。Web フォントも使っていない(システムフォント)。CSS は `assets/css/style.css` の 1 枚だけ
+- 「書く画面」(`/write/`): ブログの Markdown を組み立てて、GitHub の新規作成の画面(`/new/main/_posts?filename=…&value=…`)を開くだけ。ログインのしくみは足さない(GitHub のログインをそのまま使う)。`noindex`。メニューに出さない。記事の front matter の形(layout・title・category・summary)を変えたら、ここのスクリプトも直す
 - Markdown は kramdown(GFM 入力)
 
 ## フォルダ構成
@@ -73,7 +74,7 @@ assets/blog/           記事の画像
 
 ## 使っていない技術・やってはいけないこと
 - Node.js 系(React / Next.js / Astro / Vite / npm のビルド)は使わない
-- ログイン・コメント・問い合わせフォーム・アクセス解析・広告のタグは入れない
+- ログイン・コメント・いいね・問い合わせフォーム・アクセス解析・広告のタグは入れない(2026-12-02 ユーザーにも確認済み「付けないでいい」。編集は GitHub のログイン + 書く画面で足りる)
 - 外部の CDN・Web フォント・JavaScript のライブラリを足さない(軽さを保つ)
 - GitHub Pages が対応していない Jekyll プラグインを足さない(足すならユーザーと相談。基本は足さない)
 - git の commit・push はユーザーに頼まれたときだけ

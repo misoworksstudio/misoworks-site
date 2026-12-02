@@ -209,6 +209,37 @@ h1, h2, h3, .post-item__title { word-break: auto-phrase; text-wrap: pretty; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-bottom: 10px !important; }
 .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* ---------- 書く画面(/write/。運営者用) ---------- */
+.write-form { margin-top: 24px; }
+.field { margin-bottom: 18px; flex: 1; min-width: 0; }
+.field label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.field label .muted { font-weight: 400; font-size: 13px; }
+.field-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.field-row .field { min-width: 140px; }
+.field-inline { display: flex; gap: 10px; }
+.field-inline input { flex: 1; min-width: 0; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 16px; line-height: 1.7;
+}
+.field textarea { resize: vertical; min-height: 280px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--link); outline-offset: 0; border-color: transparent; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.hint summary { cursor: pointer; padding: 6px 0; }
+.hint ul { margin: 4px 0 0; padding-left: 1.3em; }
+.write-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+button.btn-sub { background: none; cursor: pointer; font: inherit; color: var(--text); }
+button.btn-play { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.btn-sub {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 18px; border-radius: 6px; border: 1px solid var(--line);
+  color: var(--text); text-decoration: none; font-size: 15px;
+}
+.write-preview { border: 1px dashed var(--line); border-radius: 6px; padding: 20px; }
+.steps { padding-left: 1.4em; color: var(--body); }
+.steps li { margin: 0.4em 0; }
+
 /* ---------- 404 ---------- */
 .notfound .page-title { margin-top: 8px; }
 

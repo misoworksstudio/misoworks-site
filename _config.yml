@@ -16,6 +16,8 @@ lang: ja
 url: "https://misoworksstudio.github.io"
 # リポジトリの名前。リポジトリ名を misoworks-site 以外にしたときだけ変える
 baseurl: "/misoworks-site"
+# GitHub のリポジトリ(「書く画面」/write/ が、GitHub の編集画面を開くのに使う)
+repository: misoworksstudio/misoworks-site
 
 # --- トップページの紹介文 ------------------------------------
 hero:

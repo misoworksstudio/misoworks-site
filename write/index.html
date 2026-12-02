@@ -1,0 +1,206 @@
+---
+# ブログの「書く画面」(運営者用)。メニューには出さない・検索にも出さない(noindex)。
+# この画面は、ファイル名と中身の入った GitHub の新規作成の画面を開くだけ。公開(Commit)できるのは、GitHub に misoworksstudio でログインしている人だけ。
+# このページだけ JavaScript を使う(サイトのほかのページは使わない)。
+layout: default
+title: ブログを書く
+description: MisoWorks のブログを書くための画面です(運営者用)。
+permalink: /write/
+noindex: true
+---
+<div class="container">
+  <h1 class="page-title">ブログを書く</h1>
+  <p class="muted">運営者用の画面です。書きかけは、このブラウザに自動で保存されます。</p>
+
+  <form class="write-form" id="write-form" onsubmit="return false">
+    <div class="field">
+      <label for="w-title">タイトル</label>
+      <input id="w-title" type="text" required placeholder="例: Pure Blocks を公開しました">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="w-category">カテゴリ</label>
+        <select id="w-category">
+          {%- for c in site.data.categories %}
+          <option>{{ c.name }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="w-date">日付</label>
+        <input id="w-date" type="date">
+      </div>
+    </div>
+    <div class="field">
+      <label for="w-summary">ひとことの要約 <span class="muted">(記事の一覧に出る 1 行)</span></label>
+      <input id="w-summary" type="text" placeholder="例: 8×8 マスのパズル「Pure Blocks」を Google Play で公開しました。">
+    </div>
+    <div class="field">
+      <label for="w-slug">URL 用の名前 <span class="muted">(英小文字・数字・ハイフン。空なら自動)</span></label>
+      <input id="w-slug" type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="例: pure-blocks-release">
+      <p class="hint" id="w-filename"></p>
+    </div>
+    <div class="field">
+      <label for="w-body">本文</label>
+      <textarea id="w-body" rows="16" placeholder="ふつうに書けば段落になります。段落を分けるときは、空の行を 1 つ入れます。"></textarea>
+      <details class="hint">
+        <summary>書き方のヒント</summary>
+        <ul>
+          <li>見出し: 行の頭に <code>## </code>(例: <code>## 作ったきっかけ</code>)</li>
+          <li>箇条書き: 行の頭に <code>- </code></li>
+          <li>太字: <code>**ここ**</code> / リンク: <code>[表示する文字](https://…)</code></li>
+          <li>画像: 下の「画像を入れる」から</li>
+        </ul>
+      </details>
+    </div>
+    <div class="field">
+      <label for="w-image">画像を入れる <span class="muted">(先に <a id="w-upload" target="_blank" rel="noopener">GitHub の assets/blog に画像を上げる</a> → そのファイル名を入れる)</span></label>
+      <div class="field-inline">
+        <input id="w-image" type="text" autocapitalize="off" autocomplete="off" placeholder="例: water.png">
+        <button type="button" class="btn-sub" id="w-insert">本文に入れる</button>
+      </div>
+    </div>
+
+    <div class="write-actions">
+      <button type="button" class="btn-play" id="w-publish">GitHub で公開する</button>
+      <button type="button" class="btn-sub" id="w-clear">書きかけを消す</button>
+    </div>
+    <p class="hint" id="w-message" role="status"></p>
+  </form>
+
+  <section class="section">
+    <h2 class="section-title">見え方の目安</h2>
+    <article class="write-preview">
+      <p class="post-meta" id="p-meta"></p>
+      <h1 class="post-title" id="p-title"></h1>
+      <div class="prose" id="p-body"></div>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">公開した記事を直す・消す</h2>
+    <ul class="link-list">
+      {%- for post in site.posts %}
+      <li>
+        <a href="https://github.com/{{ site.repository }}/edit/main/{{ post.path }}" target="_blank" rel="noopener">{{ post.title }}</a>
+        <span class="muted">{{ post.date | date: '%Y年%-m月%-d日' }} — GitHub の編集画面が開きます。消すときは、そこで右上の「…」→「Delete file」</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">公開のしかた</h2>
+    <ol class="steps">
+      <li>上の「GitHub で公開する」を押す(GitHub に misoworksstudio でログインしておく)</li>
+      <li>GitHub の画面に、ファイル名と中身が入った状態で開く。右上の緑の「Commit changes…」→ もう一度「Commit changes」</li>
+      <li>1〜2 分でサイトに出る。出たら「書きかけを消す」を押す</li>
+    </ol>
+    <p class="muted">長い記事は、中身が自動で入らないことがあります。そのときは本文がコピーされているので、GitHub の画面に貼り付けてください。</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var BASE = "{{ site.baseurl }}";
+  var REPO = "{{ site.repository }}";
+  var KEY = "misoworks-write-draft";
+  var $ = function (id) { return document.getElementById(id); };
+  var f = { title: $("w-title"), category: $("w-category"), date: $("w-date"), summary: $("w-summary"), slug: $("w-slug"), body: $("w-body") };
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function slug() {
+    var s = f.slug.value.toLowerCase().trim().replace(/[\s_]+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "");
+    if (!s) { var d = new Date(); s = "post-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0"); }
+    return s;
+  }
+  function filename() { return (f.date.value || today()) + "-" + slug() + ".md"; }
+  function q(v) { return '"' + String(v).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }
+  function markdown() {
+    return "---\nlayout: post\ntitle: " + q(f.title.value.trim()) + "\ncategory: " + f.category.value +
+      "\nsummary: " + q(f.summary.value.trim()) + "\n---\n\n" + f.body.value.trim() + "\n";
+  }
+
+  // 見え方の目安(簡単な Markdown の変換。本物の表示とは少し違うことがある)
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function inline(t) {
+    return esc(t)
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1">')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+  function render(src) {
+    return src.trim().split(/\n\s*\n/).map(function (block) {
+      var lines = block.split("\n");
+      if (/^###\s/.test(block)) return "<h3>" + inline(block.replace(/^###\s+/, "")) + "</h3>";
+      if (/^##\s/.test(block)) return "<h2>" + inline(block.replace(/^##\s+/, "")) + "</h2>";
+      if (lines.every(function (l) { return /^[-*]\s/.test(l); }))
+        return "<ul>" + lines.map(function (l) { return "<li>" + inline(l.replace(/^[-*]\s+/, "")) + "</li>"; }).join("") + "</ul>";
+      return "<p>" + lines.map(inline).join("<br>") + "</p>";
+    }).join("");
+  }
+
+  function update() {
+    var d = f.date.value || today();
+    var p = d.split("-");
+    $("p-meta").textContent = p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日 · " + f.category.value;
+    $("p-title").textContent = f.title.value || "(タイトル)";
+    $("p-body").innerHTML = render(f.body.value) || '<p class="muted">(本文)</p>';
+    var note = d > today() ? "  ※ 未来の日付なので、その日になるまでサイトに出ません" : "";
+    $("w-filename").textContent = "ファイル名: _posts/" + filename() + note;
+    localStorage.setItem(KEY, JSON.stringify({ title: f.title.value, category: f.category.value, date: f.date.value, summary: f.summary.value, slug: f.slug.value, body: f.body.value }));
+  }
+
+  function message(t) { $("w-message").textContent = t; }
+
+  $("w-upload").href = "https://github.com/" + REPO + "/upload/main/assets/blog";
+
+  $("w-insert").addEventListener("click", function () {
+    var name = $("w-image").value.trim();
+    if (!name) return;
+    var text = "\n\n![画像の説明](" + BASE + "/assets/blog/" + name + ")\n\n";
+    var b = f.body, i = b.selectionStart || b.value.length;
+    b.value = b.value.slice(0, i) + text + b.value.slice(i);
+    $("w-image").value = "";
+    update();
+  });
+
+  $("w-publish").addEventListener("click", function () {
+    if (!f.title.value.trim()) { message("タイトルを入れてください。"); f.title.focus(); return; }
+    if (!f.body.value.trim()) { message("本文を入れてください。"); f.body.focus(); return; }
+    var md = markdown();
+    var url = "https://github.com/" + REPO + "/new/main/_posts?filename=" + encodeURIComponent(filename());
+    var full = url + "&value=" + encodeURIComponent(md);
+    var copied = navigator.clipboard ? navigator.clipboard.writeText(md).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
+    copied.then(function (ok) {
+      if (full.length <= 7000) {
+        window.open(full, "_blank", "noopener");
+        message("GitHub の画面を開きました。右上の「Commit changes…」を押すと公開されます。" + (ok ? "(念のため、中身もコピーしてあります)" : ""));
+      } else {
+        window.open(url, "_blank", "noopener");
+        message(ok ? "記事が長いので、中身はコピーしました。GitHub の画面の大きな入力欄に貼り付けて、「Commit changes…」を押してください。"
+                   : "記事が長いので中身を自動で入れられませんでした。本文をコピーして、GitHub の画面に貼り付けてください。");
+      }
+    });
+  });
+
+  $("w-clear").addEventListener("click", function () {
+    if (!confirm("書きかけを消しますか?(公開した記事は消えません)")) return;
+    localStorage.removeItem(KEY);
+    ["title", "summary", "slug", "body"].forEach(function (k) { f[k].value = ""; });
+    f.date.value = today();
+    message("書きかけを消しました。");
+    update();
+  });
+
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (saved) { Object.keys(f).forEach(function (k) { if (saved[k] != null) f[k].value = saved[k]; }); }
+  if (!f.date.value) f.date.value = today();
+  Object.keys(f).forEach(function (k) { f[k].addEventListener("input", update); f[k].addEventListener("change", update); });
+  update();
+})();
+</script>
