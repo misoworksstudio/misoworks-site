@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{%- comment -%}
+  アプリ紹介のページ。中身はすべて _data/apps.yml から読む。
+  ページのファイル(apps/〇〇.md)には app_id だけ書けばよい。
+{%- endcomment -%}
+{%- assign app = site.data.apps | where: "id", page.app_id | first -%}
+{%- if app -%}
+<div class="container">
+  <p class="breadcrumb"><a href="{{ '/apps/' | relative_url }}">&larr; アプリ一覧</a></p>
+
+  <section class="app-hero">
+    <img class="app-icon app-icon--large" src="{{ app.icon | relative_url }}" alt="{{ app.name }} のアイコン" width="120" height="120">
+    <div class="app-hero__text">
+      <h1 class="app-hero__name">{{ app.name }}</h1>
+      <p class="app-hero__tagline">{{ app.tagline }}</p>
+    </div>
+    <div class="app-hero__action">
+      {%- assign play_size = "large" -%}
+      {% include play-button.html %}
+    </div>
+  </section>
+
+  {%- if app.screenshots %}
+  <section class="section" aria-label="スクリーンショット">
+    <div class="shots shots--gallery">
+      {%- for shot in app.screenshots %}
+      <img src="{{ shot | relative_url }}" alt="{{ app.name }} の画面 {{ forloop.index }}" width="1080" height="1920"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <div class="container--narrow app-body">
+    <section class="section">
+      <h2 class="section-title">どんなゲーム?</h2>
+      <div class="prose-card prose">
+        {{ app.description | markdownify }}
+      </div>
+    </section>
+
+    {%- if app.features %}
+    <section class="section">
+      <h2 class="section-title">特徴</h2>
+      <ul class="feature-list">
+        {%- for f in app.features %}
+        <li>{{ f }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    <section class="section section--cta">
+      {%- assign play_size = "large" -%}
+      {% include play-button.html %}
+      {%- if app.privacy_url %}
+      <p class="cta-note"><a href="{{ app.privacy_url | relative_url }}">{{ app.name }} のプライバシーポリシー</a></p>
+      {%- endif %}
+    </section>
+  </div>
+</div>
+{%- else -%}
+<div class="container container--narrow">
+  <p>アプリが見つかりません(_data/apps.yml に id「{{ page.app_id }}」がありません)。</p>
+</div>
+{%- endif -%}

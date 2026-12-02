@@ -1,0 +1,72 @@
+# MisoWorks 公式サイト(Claude Code 向け)
+
+> **ユーザーとのやり取りは、常に日本語で行う。** 運用者はプログラマーではないので、説明はやさしい言葉で。
+
+MisoWorks(個人の Android ゲーム開発ブランド)の公式サイト。目的は、リリースしたアプリの紹介と Google Play への導線。
+訪問者はスマホが中心。言語は日本語だけ。運用者の説明書は `README.md`。
+
+## 場所と範囲(最優先)
+- このサイトの作業は、**このフォルダ(`_hub\misoworks-site\`)の中だけ**で行う
+- **ハブ(`_hub`)の中・横にある他のプロジェクト(PureBlocks・Monochro・Wizdig などのゲームのフォルダ)には触らない。読むことも含めて開かない**
+- ゲームの事実(ポリシーの中身・ストアの説明文など)が要るときは、ユーザーに「そのゲームのフォルダで Claude Code に頼んでください」と伝える
+
+## 技術構成
+- **GitHub Pages + Jekyll**(GitHub Pages の標準の Jekyll。プラグインは使っていない)。ビルドは GitHub が自動で行う。Gemfile も GitHub Actions のワークフローもない
+- リポジトリ名 `misoworks-site`、URL は `https://<アカウント名>.github.io/misoworks-site/`(独自ドメインなし)
+- アカウント名に依存するのは `_config.yml` の `url` だけ(OGP と canonical の絶対 URL 用)。**サイト内のリンク・画像は必ず `relative_url` フィルターを通す**(`baseurl: /misoworks-site` が付く)。`/` で始まる生のパスを HTML に直書きしない
+- JavaScript は使っていない。Web フォントも使っていない(システムフォント)。CSS は `assets/css/style.css` の 1 枚だけ
+- Markdown は kramdown(GFM 入力)
+
+## フォルダ構成
+```
+_config.yml            設定(url の TODO・トップの紹介文 hero・OGP 画像・記事の permalink)
+_data/apps.yml         アプリのデータ(名前・説明・特徴・アイコン・スクショ・Play の URL・状態・ポリシーの URL)
+_data/links.yml        SNS とメールアドレス
+_data/categories.yml   ブログのカテゴリ(お知らせ / 開発日誌)と一覧ページの URL
+_layouts/              default(外枠)/ page(文章のカード)/ post(記事)/ app(アプリ紹介)/ blog-list(記事一覧)
+_includes/             head(title・description・OGP)/ header / footer / app-card / post-card / play-button / sns-links
+_posts/                ブログ記事(YYYY-MM-DD-英字slug.md)
+_templates/blog-post.md  記事のひな形(_ で始まるので公開されない)
+_tools/preview.py      下見用の道具(下の「動作確認」)
+index.html             トップ(ヒーロー・アプリ・最新記事 3 件・SNS)
+apps/index.html        アプリ一覧 / apps/<id>.md … アプリ紹介(front matter の app_id だけ。中身は apps.yml)
+blog/index.html        記事一覧 / blog/news/・blog/devlog/ … カテゴリ別の一覧(filter_category)
+links/index.html       リンク集
+privacy/index.md       共通のプライバシーポリシー / privacy/<id>.md … アプリごと
+404.html
+assets/css/style.css   見た目(色は :root の変数)
+assets/apps/<id>/      アプリのアイコンとスクリーンショット
+assets/images/         OGP・favicon・apple-touch-icon
+assets/blog/           記事の画像
+```
+
+## 約束事
+- **アプリの追加は「データ + 画像」だけ**: `_data/apps.yml` に 1 かたまり足す + `assets/apps/<id>/` に画像 + `apps/<id>.md`(front matter だけ)+ `privacy/<id>.md`。レイアウトや一覧のページは直さない
+- **リンク・連絡先の変更は `_data/links.yml` だけ**。メールアドレスや SNS の URL をページに直書きしない
+- **ポリシーの本文は、事実確認なしに書かない。** 広告・データ収集・外部サービスについて推測で書かない。本文が要るときは、ユーザーにゲームのフォルダで作ってもらった文を受け取ってから入れる。TODO は `<p class="todo">TODO: …</p>` の形(点線の枠で目立つ)
+- **ハブ内の他のプロジェクトには触らない**(上の「場所と範囲」)
+- 記事の URL の形(`permalink`)と、アプリの `id` は変えない(貼られたリンクが切れる)
+- Google Play の URL が開けない(未公開)アプリは `status: coming_soon` にする(ボタンが「近日公開」になり、リンク切れを出さない)
+
+## デザイン(決定済み)
+- 黒基調。真っ黒 `#000` は使わない。背景 `#121417`、カード `#1E2126`、文字 `#F2F2F2`、補助文字はグレー `#A2A9B2`
+- アクセントはミントグリーン `#7FE7C4` の 1 色だけ(リンク・ボタン・見出しの飾り)。ほかの色を足さない
+- Google Play のボタン(`.btn-play`)を各アプリでいちばん目立たせる。押せるところは高さ 44px 以上
+- ブログ記事はカードの中、行間 1.95・文字 17px。ロゴは文字だけの「**Miso**Works」(画像のロゴは作らない)
+- 他者の素材・キャラクターは使わない
+
+## 使っていない技術・やってはいけないこと
+- Node.js 系(React / Next.js / Astro / Vite / npm のビルド)は使わない
+- ログイン・コメント・問い合わせフォーム・アクセス解析・広告のタグは入れない
+- 外部の CDN・Web フォント・JavaScript のライブラリを足さない(軽さを保つ)
+- GitHub Pages が対応していない Jekyll プラグインを足さない(足すならユーザーと相談。基本は足さない)
+- git の commit・push はユーザーに頼まれたときだけ
+
+## 動作確認(直したら毎回)
+この PC には Ruby / Jekyll がないので、Jekyll をまねた `_tools/preview.py`(Python)で組み立てて確かめる。
+1. 一時フォルダ(スクラッチパッド)に Python の venv を作り、`python-liquid markdown pyyaml` を入れる(見た目の確認には `playwright` も。ブラウザは `channel="msedge"` で PC の Edge を使う)
+2. `python _tools/preview.py build <出力先>` → `check <出力先>`(サイト内のリンク切れを調べる)→ `serve <出力先>`(http://localhost:8000/misoworks-site/)
+3. Playwright で 375px 幅と 1280px 幅を撮り、横のはみ出しがないか・読みやすいかを見る(Edge の `--headless --window-size` は最小の幅があり 375px にならないので使わない)
+- preview.py はこのサイトで使っている Liquid の書き方だけに対応している。**新しい書き方(フィルター・タグ)を使ったら、preview.py にも足すか、本物の GitHub Pages で確かめる**
+- `{% include %}` は引数なしで使う(先に `assign` で変数を決める。preview.py が引数つきの include に対応していないため)
+- 外へのリンク(Google Play など)は curl で開けるか確かめる

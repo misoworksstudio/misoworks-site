@@ -1,0 +1,13 @@
+{%- comment -%}
+  Google Play へのボタン。使う前に {% assign app = ... %} でアプリを決めておく。
+  大きいボタンにしたいときは、先に {% assign play_size = "large" %} を書く。
+{%- endcomment -%}
+{%- if app.status == "released" and app.google_play_url -%}
+<a class="btn-play{% if play_size == 'large' %} btn-play--large{% endif %}" href="{{ app.google_play_url }}" target="_blank" rel="noopener">
+  <svg class="btn-play__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.5.5 0 0 0 .76.43l14-8.5a.5.5 0 0 0 0-.86l-14-8.5A.5.5 0 0 0 5 3.5z"/></svg>
+  <span>Google Play で入手</span>
+</a>
+{%- else -%}
+<span class="btn-play btn-play--disabled{% if play_size == 'large' %} btn-play--large{% endif %}">近日公開</span>
+{%- endif -%}
+{%- assign play_size = nil -%}

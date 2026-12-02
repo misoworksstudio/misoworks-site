@@ -1,0 +1,40 @@
+# ==========================================================
+# アプリの一覧(ここに書いたアプリが、サイトに自動で出ます)
+# ==========================================================
+# アプリを増やすとき(くわしくは README.md の「アプリの追加方法」):
+#   1. 下の「- id: pure-blocks」から始まるかたまりを、まるごとコピーして下に足し、中身を書き換える
+#   2. assets/apps/<id>/ のフォルダを作り、アイコンとスクリーンショットを入れる
+#   3. apps/<id>.md を、apps/pure-blocks.md をコピーして作り、中の app_id を書き換える
+#
+# 項目の説明:
+#   id              … 英小文字とハイフンだけ。URL とフォルダ名に使う(あとから変えない)
+#   name            … アプリ名
+#   tagline         … ひとこと説明(一覧に出る短い文)
+#   description     … 詳しい説明(アプリのページに出る。改行してよい)
+#   features        … 特徴の箇条書き
+#   icon            … アイコン画像の場所(正方形。512×512 くらい)
+#   screenshots     … スクリーンショットの場所(縦長。何枚でもよい。上から順に表示)
+#   google_play_url … Google Play のページの URL
+#   status          … released(公開中)/ coming_soon(近日公開)
+#   privacy_url     … プライバシーポリシーのページ(サイト内なら / から始める)
+
+- id: pure-blocks
+  name: Pure Blocks
+  tagline: 8×8マスにブロックを置いていくパズルゲーム
+  description: |
+    TODO: Pure Blocks の詳しい説明をここに書く(数行でよい)。
+    ストアの説明文と食い違わないように、ストアの文を元に書く。
+  features:
+    - 8×8の盤面にブロックをはめていく、シンプルなパズル
+    - 水を凍らせるような特殊ピースがある
+    - 1手だけ戻れる「もどす」ボタンがある
+  icon: /assets/apps/pure-blocks/icon.png               # TODO: 本物のアイコンに差し替える
+  screenshots:                                          # TODO: 本物のスクリーンショットに差し替える
+    - /assets/apps/pure-blocks/screenshot-1.png
+    - /assets/apps/pure-blocks/screenshot-2.png
+    - /assets/apps/pure-blocks/screenshot-3.png
+  google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.pureblocks
+  # TODO: 2026-12-02 の時点では Google Play のページがまだ開けない(404)ので「近日公開」にしてある。
+  #       Google Play で公開されたら coming_soon を released に変える(「Google Play で入手」ボタンが出る)
+  status: coming_soon
+  privacy_url: /privacy/pure-blocks/

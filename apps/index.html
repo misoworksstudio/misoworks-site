@@ -1,0 +1,13 @@
+---
+layout: default
+title: アプリ
+description: MisoWorks がリリースした Android ゲームの一覧です。
+---
+<div class="container">
+  <h1 class="page-title">アプリ</h1>
+  <div class="app-list">
+    {%- for app in site.data.apps %}
+    {% include app-card.html %}
+    {%- endfor %}
+  </div>
+</div>

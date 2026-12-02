@@ -1,0 +1,23 @@
+{%- comment -%}
+  アプリのカード(トップページとアプリ一覧で使う)。使う前に {% assign app = ... %} でアプリを決めておく。
+{%- endcomment -%}
+<article class="app-card">
+  <div class="app-card__head">
+    <img class="app-icon" src="{{ app.icon | relative_url }}" alt="{{ app.name }} のアイコン" width="80" height="80" loading="lazy">
+    <div>
+      <h3 class="app-card__name"><a href="{{ '/apps/' | append: app.id | append: '/' | relative_url }}">{{ app.name }}</a></h3>
+      <p class="app-card__tagline">{{ app.tagline }}</p>
+    </div>
+  </div>
+  {%- if app.screenshots %}
+  <div class="shots shots--card">
+    {%- for shot in app.screenshots limit: 3 %}
+    <img src="{{ shot | relative_url }}" alt="{{ app.name }} の画面 {{ forloop.index }}" width="1080" height="1920" loading="lazy">
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <div class="app-card__actions">
+    {% include play-button.html %}
+    <a class="btn-sub" href="{{ '/apps/' | append: app.id | append: '/' | relative_url }}">くわしく見る</a>
+  </div>
+</article>

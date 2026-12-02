@@ -1,0 +1,44 @@
+# ==========================================================
+# MisoWorks 公式サイトの設定ファイル
+# ==========================================================
+# このファイルを直したあとは、GitHub に上げ直すと反映されます(数分かかります)。
+# 「#」から右は説明(コメント)です。サイトには出ません。
+
+# --- サイトの名前と説明 -------------------------------------
+title: MisoWorks
+description: 個人で Android ゲームを作っている MisoWorks の公式サイトです。  # TODO: 検索結果に出る説明文。好きな文に変えてよい
+lang: ja
+
+# --- 公開する場所(★ここだけ GitHub のアカウント名に合わせる) ---
+# GitHub のアカウント名は misoworksstudio(2026-12-02 登録)
+# url は OGP(SNS でリンクを貼ったときの画像)にだけ使います。
+# ほかのリンクは url に関係なく動きます。
+url: "https://misoworksstudio.github.io"
+# リポジトリの名前。リポジトリ名を misoworks-site 以外にしたときだけ変える
+baseurl: "/misoworks-site"
+
+# --- トップページの紹介文 ------------------------------------
+hero:
+  title: "MisoWorks"
+  text: "個人でAndroidゲームを作っています。"   # TODO: 紹介文を本番の文に差し替える
+
+# --- 共通の画像 ----------------------------------------------
+og_image: /assets/images/ogp.png   # TODO: SNS 用の画像(1200×630)を差し替える
+
+# --- ブログ --------------------------------------------------
+# 記事の URL の形(変えると、すでに貼ったリンクが切れるので変えない)
+permalink: /blog/:year/:month/:day/:title/
+timezone: Asia/Tokyo
+
+# --- Markdown の読み方(GitHub Pages の標準。変えない) --------
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# --- サイトに含めないファイル --------------------------------
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock

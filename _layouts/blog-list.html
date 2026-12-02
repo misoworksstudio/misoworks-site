@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- comment -%}
+  ブログの一覧。ページのファイルに filter_category を書くと、そのカテゴリの記事だけを出す。
+  カテゴリの名前と URL は _data/categories.yml
+{%- endcomment -%}
+<div class="container container--narrow">
+  <h1 class="page-title">{{ page.heading | default: 'ブログ' }}</h1>
+
+  <nav class="tabs" aria-label="カテゴリ">
+    <a href="{{ '/blog/' | relative_url }}"{% unless page.filter_category %} aria-current="page"{% endunless %}>すべて</a>
+    {%- for c in site.data.categories %}
+    <a href="{{ c.url | relative_url }}"{% if page.filter_category == c.name %} aria-current="page"{% endif %}>{{ c.name }}</a>
+    {%- endfor %}
+  </nav>
+
+  {%- if page.filter_category -%}
+    {%- assign posts = site.posts | where: "category", page.filter_category -%}
+  {%- else -%}
+    {%- assign posts = site.posts -%}
+  {%- endif %}
+
+  {%- if posts.size > 0 %}
+  <div class="post-list">
+    {%- for post in posts %}
+    {% include post-card.html %}
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <p class="empty">まだ記事がありません。</p>
+  {%- endif %}
+</div>

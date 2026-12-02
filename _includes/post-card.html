@@ -1,0 +1,11 @@
+{%- comment -%}
+  ブログ記事のカード(一覧で使う)。使う前に {% for post in ... %} などで post を決めておく。
+{%- endcomment -%}
+<a class="post-card" href="{{ post.url | relative_url }}">
+  <p class="post-meta">
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y年%-m月%-d日' }}</time>
+    {%- if post.category %}<span class="tag">{{ post.category }}</span>{% endif %}
+  </p>
+  <h3 class="post-card__title">{{ post.title }}</h3>
+  {%- if post.summary %}<p class="post-card__summary">{{ post.summary }}</p>{% endif %}
+</a>

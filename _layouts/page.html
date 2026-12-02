@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- comment -%} 文章のページ(プライバシーポリシーなど)。本文をカードに入れて読みやすくする {%- endcomment -%}
+<div class="container container--narrow">
+  <article class="prose-card">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.updated %}
+    <p class="post-meta">最終更新: {{ page.updated | date: '%Y年%-m月%-d日' }}</p>
+    {%- endif %}
+    <div class="prose">
+{{ content }}
+    </div>
+  </article>
+</div>
