@@ -137,7 +137,7 @@ h1, h2, h3, .post-item__title { word-break: auto-phrase; text-wrap: pretty; }
 .feature-list li { margin: 0.5em 0; }
 .feature-list li::marker { color: var(--muted); }
 .cta { margin-top: 40px; }
-.cta p { margin: 12px 0 0; font-size: 14px; text-align: center; }
+.cta p { margin: 12px 0 0; font-size: 14px; }
 
 /* ---------- ブログ ---------- */
 .post-list { list-style: none; margin: 0; padding: 0; }
