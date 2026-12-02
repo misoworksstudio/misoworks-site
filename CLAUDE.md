@@ -6,9 +6,13 @@ MisoWorks(個人の Android ゲーム開発ブランド)の公式サイト。目
 訪問者はスマホが中心。言語は日本語だけ。運用者の説明書は `README.md`。
 
 ## 場所と範囲(最優先)
-- このサイトの作業は、**このフォルダ(`_hub\misoworks-site\`)の中だけ**で行う
-- **ハブ(`_hub`)の中・横にある他のプロジェクト(PureBlocks・Monochro・Wizdig などのゲームのフォルダ)には触らない。読むことも含めて開かない**
-- ゲームの事実(ポリシーの中身・ストアの説明文など)が要るときは、ユーザーに「そのゲームのフォルダで Claude Code に頼んでください」と伝える
+- 書き込むのは、**このフォルダ(`_hub\misoworks-site\`)の中だけ**
+- **ゲームのフォルダ(`E:\ゲーム開発\PureBlocks`・`Monochro`・`Wizdig` など)とは連携する。ただし読むだけで、書き込まない**(2026-12-02 ユーザー「がっつりゲームのフォルダとも連携してほしい」。最初の依頼の「読むことも含めて触らない」は、この指示で取り消し)
+  - アプリの画像・説明・ポリシーは、ゲームのフォルダの原本から作る(推測で書かない)。場所は `_data/apps.yml` の `source`
+  - 画像は `python _tools/sync_from_games.py` でコピーする。原本(ストアの説明文・ポリシー)が変わったら、この道具が知らせる → サイト版を直して `--mark-synced`
+  - ゲームのことを書く・直すときは、まずそのゲームの `作業状況.md` と `CLAUDE.md` を読み、今の状態(公開したか・仕様が変わったか)に合わせる
+  - **秘密は読まない**: 署名鍵(`*_signing` のフォルダ・`.keystore`・`.jks`)、`google-services.json`、パスワード、`export_credentials.cfg` など。広告 ID の本番の値もサイトに書かない
+- ゲームのフォルダを直す必要があるとき(原本の誤りなど)は、自分で直さず、ユーザーに「そのゲームのフォルダで Claude Code に頼んでください」と伝える
 
 ## 技術構成
 - **GitHub Pages + Jekyll**(GitHub Pages の標準の Jekyll。プラグインは使っていない)。ビルドは GitHub が自動で行う。Gemfile も GitHub Actions のワークフローもない
@@ -19,7 +23,7 @@ MisoWorks(個人の Android ゲーム開発ブランド)の公式サイト。目
 
 ## フォルダ構成
 ```
-_config.yml            設定(url の TODO・トップの紹介文 hero・OGP 画像・記事の permalink)
+_config.yml            設定(url・トップの紹介文 hero・OGP 画像・記事の permalink)
 _data/apps.yml         アプリのデータ(名前・説明・特徴・アイコン・スクショ・Play の URL・状態・ポリシーの URL)
 _data/links.yml        SNS とメールアドレス
 _data/categories.yml   ブログのカテゴリ(お知らせ / 開発日誌)と一覧ページの URL
@@ -28,6 +32,7 @@ _includes/             head(title・description・OGP)/ header / footer / app-ca
 _posts/                ブログ記事(YYYY-MM-DD-英字slug.md)
 _templates/blog-post.md  記事のひな形(_ で始まるので公開されない)
 _tools/preview.py      下見用の道具(下の「動作確認」)
+_tools/sync_from_games.py  ゲームのフォルダから画像をコピーし、原本の変更を知らせる道具(sync_state.json に写した時の原本の印)
 index.html             トップ(短い紹介文・アプリ・最新記事 3 件・SNS)
 apps/index.html        アプリ一覧 / apps/<id>.md … アプリ紹介(front matter の app_id だけ。中身は apps.yml)
 blog/index.html        記事一覧 / blog/news/・blog/devlog/ … カテゴリ別の一覧(filter_category)
@@ -41,10 +46,11 @@ assets/blog/           記事の画像
 ```
 
 ## 約束事
-- **アプリの追加は「データ + 画像」だけ**: `_data/apps.yml` に 1 かたまり足す + `assets/apps/<id>/` に画像 + `apps/<id>.md`(front matter だけ)+ `privacy/<id>.md`。レイアウトや一覧のページは直さない
+- **アプリの追加は「データ + 画像」だけ**: `_data/apps.yml` に 1 かたまり足す(`source` も)+ `sync_from_games.py` で画像 + `apps/<id>.md`(front matter だけ)+ `privacy/<id>.md`。レイアウトや一覧のページは直さない
 - **リンク・連絡先の変更は `_data/links.yml` だけ**。メールアドレスや SNS の URL をページに直書きしない
-- **ポリシーの本文は、事実確認なしに書かない。** 広告・データ収集・外部サービスについて推測で書かない。本文が要るときは、ユーザーにゲームのフォルダで作ってもらった文を受け取ってから入れる。TODO は `<p class="todo">TODO: …</p>` の形(点線の枠で目立つ)
-- **ハブ内の他のプロジェクトには触らない**(上の「場所と範囲」)
+- **ポリシーの本文は、ゲームの原本(`source.privacy_policy`)をそのまま写す。** 書き足したり言い換えたりしない(広告・データ収集・外部サービスについて推測で書かない)。共通のページ(`privacy/index.md`)はこのサイト自体のことだけ。サイトが Cookie・解析・フォーム・外部の読み込みを使い始めたら必ず直す。まだ書けない部分は `<p class="todo">TODO: …</p>`(点線の枠で目立つ)
+- アプリの説明(`description`・`features`)は、ストアの説明文(`source.store_text`)と食い違わないようにする。ストアの文に古い・誤った表現がある(ゲームの `作業状況.md` に直す予定が書いてある)ときは、サイトは正しいほうに合わせる
+- ゲームのフォルダには書き込まない(上の「場所と範囲」)
 - 記事の URL の形(`permalink`)と、アプリの `id` は変えない(貼られたリンクが切れる)
 - Google Play の URL が開けない(未公開)アプリは `status: coming_soon` にする(ボタンが「近日公開」になり、リンク切れを出さない)
 

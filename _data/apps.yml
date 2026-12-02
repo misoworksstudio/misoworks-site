@@ -3,38 +3,62 @@
 # ==========================================================
 # アプリを増やすとき(くわしくは README.md の「アプリの追加方法」):
 #   1. 下の「- id: pure-blocks」から始まるかたまりを、まるごとコピーして下に足し、中身を書き換える
-#   2. assets/apps/<id>/ のフォルダを作り、アイコンとスクリーンショットを入れる
+#   2. source に、ゲームのフォルダのどこにストア用の画像があるかを書き、
+#      python _tools/sync_from_games.py で画像をコピーする(または assets/apps/<id>/ に手で入れる)
 #   3. apps/<id>.md を、apps/pure-blocks.md をコピーして作り、中の app_id を書き換える
 #
 # 項目の説明:
 #   id              … 英小文字とハイフンだけ。URL とフォルダ名に使う(あとから変えない)
 #   name            … アプリ名
 #   tagline         … ひとこと説明(一覧に出る短い文)
-#   description     … 詳しい説明(アプリのページに出る。改行してよい)
+#   description     … 詳しい説明(アプリのページに出る。空の行で段落を分ける)
 #   features        … 特徴の箇条書き
 #   icon            … アイコン画像の場所(正方形。512×512 くらい)
-#   screenshots     … スクリーンショットの場所(縦長。何枚でもよい。上から順に表示)
+#   screenshots     … スクリーンショットの場所(縦長。何枚でもよい。上から順に表示。トップには最初の 3 枚)
 #   google_play_url … Google Play のページの URL
 #   status          … released(公開中)/ coming_soon(近日公開)
 #   privacy_url     … プライバシーポリシーのページ(サイト内なら / から始める)
+#   source          … ゲームのフォルダとの連携(サイトには出ない。_tools/sync_from_games.py が読む)
+#     folder          … E:\ゲーム開発\ の下のゲームのフォルダ名
+#     icon            … ストア用アイコンの場所(フォルダからの相対パス)
+#     screenshots     … ストア用スクリーンショットのフォルダ(日本語版)。名前の順にコピーする
+#     store_text      … ストアの説明文(description を直すときの元。食い違わないようにする)
+#     privacy_policy  … プライバシーポリシーの原本(サイト版 privacy/<id>.md の元)
 
 - id: pure-blocks
   name: Pure Blocks
   tagline: 8×8マスにブロックを置いていくパズルゲーム
+  # 元: PureBlocks\docs\store_listing\ja.md(2026-12-02 に写した)
   description: |
-    TODO: Pure Blocks の詳しい説明をここに書く(数行でよい)。
-    ストアの説明文と食い違わないように、ストアの文を元に書く。
+    Pure Blocks は、手持ちのブロックを 8×8 の盤面に置いていく、シンプルなパズルゲームです。
+
+    縦か横の 1 列がそろうと消えます。何列か同時に消したり、列を消す手を続けたりすると、得点が大きく伸びます。ブロックは回転できないので、どこに置くかをよく考えて。置ける場所がなくなったらゲームオーバーです。
+
+    ときどき配られる、しずくの形の「水」は、落とした場所から下へ流れて低いところにたまり、凍ってブロックになります。ブロックでは埋めにくいすき間も、水なら埋められます。
+
+    プレイ中に全画面の広告が勝手に出ることはありません。ゲームオーバーのときに広告を見ると、1 回だけ続きから遊べます(見るかどうかは自由です)。アプリ内課金(買い切り)で、広告をすべて消すこともできます。
   features:
-    - 8×8の盤面にブロックをはめていく、シンプルなパズル
-    - 水を凍らせるような特殊ピースがある
-    - 1手だけ戻れる「もどす」ボタンがある
-  icon: /assets/apps/pure-blocks/icon.png               # TODO: 本物のアイコンに差し替える
-  screenshots:                                          # TODO: 本物のスクリーンショットに差し替える
+    - 8×8の盤面にブロックをはめて、縦か横の列をそろえて消すシンプルなパズル
+    - しずくの形の「水」のピース。下へ流れてすき間にたまり、凍ってブロックになる
+    - 置いた直後なら「1つ戻す」で取り消せる(回数の制限なし)
+    - 何列も同時に消したり、続けて消したりすると、得点が大きく伸びる
+    - ブロックの出方は全員同じルール。成績に合わせて難しくする仕組みはない
+    - 9言語に対応(日本語・英語・韓国語・中国語(繁体字)・スペイン語・ポルトガル語・フランス語・ドイツ語・インドネシア語)
+  icon: /assets/apps/pure-blocks/icon.png
+  screenshots:
     - /assets/apps/pure-blocks/screenshot-1.png
     - /assets/apps/pure-blocks/screenshot-2.png
     - /assets/apps/pure-blocks/screenshot-3.png
+    - /assets/apps/pure-blocks/screenshot-4.png
+    - /assets/apps/pure-blocks/screenshot-5.png
   google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.pureblocks
-  # TODO: 2026-12-02 の時点では Google Play のページがまだ開けない(404)ので「近日公開」にしてある。
-  #       Google Play で公開されたら coming_soon を released に変える(「Google Play で入手」ボタンが出る)
+  # 2026-12-02 の時点では、製品版の審査中で Google Play のページがまだ開けない(404)。
+  # Google Play で公開されたら coming_soon を released に変える(「Google Play で入手」ボタンが出る)
   status: coming_soon
   privacy_url: /privacy/pure-blocks/
+  source:
+    folder: PureBlocks
+    icon: docs/store_listing/icon_512.png
+    screenshots: docs/store_listing/screenshots/ja
+    store_text: docs/store_listing/ja.md
+    privacy_policy: docs/privacy_policy.md
