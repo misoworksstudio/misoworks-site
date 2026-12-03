@@ -54,9 +54,8 @@
     - /assets/apps/pure-blocks/screenshot-4.png
     - /assets/apps/pure-blocks/screenshot-5.png
   google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.pureblocks
-  # 2026-12-02 の時点では、製品版の審査中で Google Play のページがまだ開けない(404)。
-  # 製品版の審査中なので coming_soon(配信準備中)。Google Play で公開されたら released に変える(「Google Play で入手」ボタンが出る)
-  status: coming_soon
+  # 2026-12-03 に Google Play で公開された
+  status: released
   privacy_url: /privacy/pure-blocks/
   source:
     folder: PureBlocks
