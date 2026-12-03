@@ -123,7 +123,8 @@ GitHub Pages という無料のしくみで公開します。サイトの組み�
    - `id` は英小文字とハイフンだけ(例 `my-new-game`)。あとから変えない
    - 字下げ(行の頭の空白の数)を、上のかたまりとそろえる
    - `source` には、ゲームのフォルダの名前と、ストア用の画像・説明文・ポリシーの場所を書く
-   - まだ公開していないなら `status: coming_soon`(ボタンが「近日公開」になる)。公開したら `released`
+   - `status` は段階に合わせる: クローズドテスト中は `testing`(「テスト中」)、製品版の審査中は `coming_soon`(「まもなくリリース」)、公開したら `released`(「Google Play で入手」)。作っている途中でまだ出したくないときは `listed: false`
+   - 「テスト中」などの言葉を変えたいときは `_data/app_status.yml`
 2. **画像を持ってくる**: `python _tools/sync_from_games.py` を動かすと、ゲームのフォルダから `assets/apps/my-new-game/` にアイコンとスクリーンショットがコピーされる
 3. **紹介ページを作る**: `apps/pure-blocks.md` をコピーして `apps/my-new-game.md` にし、中の `app_id`・`permalink`・`title`・`description` を書き換える
 4. **プライバシーポリシーのページを作る**: `privacy/pure-blocks.md` をコピーして `privacy/my-new-game.md` にし、本文をそのゲームのポリシーの原本から写す(6.)

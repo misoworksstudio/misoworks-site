@@ -1,0 +1,8 @@
+{%- comment -%}
+  アプリの段階の印(テスト中・まもなくリリース)。公開中のアプリには出さない。使う前に assign で変数 app にアプリを入れておく。
+  言葉は _data/app_status.yml
+{%- endcomment -%}
+{%- unless app.status == "released" -%}
+{%- assign st = site.data.app_status[app.status] -%}
+{%- if st %}<span class="status-badge status-badge--{{ app.status }}">{{ st.label }}</span>{% endif -%}
+{%- endunless -%}

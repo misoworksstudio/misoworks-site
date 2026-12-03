@@ -12,13 +12,17 @@ layout: default
   <div class="app-head">
     <img class="app-icon app-icon--large" src="{{ app.icon | relative_url }}" alt="" width="88" height="88">
     <div>
-      <h1 class="app-head__name">{{ app.name }}</h1>
+      <h1 class="app-head__name">{{ app.name }}{% include status-badge.html %}</h1>
       <p class="app-head__tagline">{{ app.tagline }}</p>
     </div>
   </div>
 
   {%- assign play_size = "large" %}
   {% include play-button.html %}
+  {%- unless app.status == "released" %}
+  {%- assign st = site.data.app_status[app.status] %}
+  {%- if st.note %}<p class="status-note">{{ st.note }}</p>{% endif %}
+  {%- endunless %}
 
   {%- if app.screenshots %}
   <div class="shots shots--gallery" aria-label="スクリーンショット">

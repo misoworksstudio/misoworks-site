@@ -6,7 +6,7 @@
   <div class="app-entry__head">
     <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="60" height="60" loading="lazy">
     <div>
-      <h3 class="app-entry__name"><a href="{{ app_url }}">{{ app.name }}</a></h3>
+      <h3 class="app-entry__name"><a href="{{ app_url }}">{{ app.name }}</a>{% include status-badge.html %}</h3>
       <p class="app-entry__tagline">{{ app.tagline }}</p>
     </div>
   </div>

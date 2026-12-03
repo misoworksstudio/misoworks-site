@@ -1,6 +1,7 @@
 {%- comment -%}
   Google Play へのボタン。使う前に assign で変数 app にアプリを入れておく。
   大きいボタンにしたいときは、先に assign で変数 play_size に "large" を入れる。
+  公開前(テスト中・まもなくリリース)は押せない表示にする。言葉は _data/app_status.yml
 {%- endcomment -%}
 {%- if app.status == "released" and app.google_play_url -%}
 <a class="btn-play{% if play_size == 'large' %} btn-play--large{% endif %}" href="{{ app.google_play_url }}" target="_blank" rel="noopener">
@@ -8,6 +9,7 @@
   <span>Google Play で入手</span>
 </a>
 {%- else -%}
-<span class="btn-play btn-play--disabled{% if play_size == 'large' %} btn-play--large{% endif %}">近日公開</span>
+{%- assign st = site.data.app_status[app.status] -%}
+<span class="btn-play btn-play--disabled{% if play_size == 'large' %} btn-play--large{% endif %}">{{ st.label | default: 'まもなくリリース' }}</span>
 {%- endif -%}
 {%- assign play_size = nil -%}
