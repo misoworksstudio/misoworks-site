@@ -16,7 +16,7 @@
 #   icon            … アイコン画像の場所(正方形。512×512 くらい)
 #   screenshots     … スクリーンショットの場所(縦長。何枚でもよい。上から順に表示。トップには最初の 3 枚)
 #   google_play_url … Google Play のページの URL
-#   status          … testing(テスト中)/ coming_soon(まもなくリリース)/ released(公開中)。表示の言葉は _data/app_status.yml
+#   status          … testing(クローズドテスト中)/ coming_soon(配信準備中)/ released(公開中)。表示の言葉は _data/app_status.yml
 #   privacy_url     … プライバシーポリシーのページ(サイト内なら / から始める)
 #   listed          … false にすると、トップとアプリ一覧に出さない(ポリシーのページだけ先に作るとき。公開の準備ができたら消す)
 #   source          … ゲームのフォルダとの連携(サイトには出ない。_tools/sync_from_games.py が読む)
@@ -55,7 +55,7 @@
     - /assets/apps/pure-blocks/screenshot-5.png
   google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.pureblocks
   # 2026-12-02 の時点では、製品版の審査中で Google Play のページがまだ開けない(404)。
-  # 製品版の審査中なので coming_soon(まもなくリリース)。Google Play で公開されたら released に変える(「Google Play で入手」ボタンが出る)
+  # 製品版の審査中なので coming_soon(配信準備中)。Google Play で公開されたら released に変える(「Google Play で入手」ボタンが出る)
   status: coming_soon
   privacy_url: /privacy/pure-blocks/
   source:
@@ -73,7 +73,7 @@
   listed: false
   icon: /assets/apps/monochro/icon.png
   google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.monochro   # パッケージ名は仮。確定したら直す
-  # クローズドテストを始めたら: listed: false を消して、status は testing のまま(サイトに「テスト中」で出る)
+  # クローズドテストを始めたら: listed: false を消して、status は testing のまま(サイトに「クローズドテスト中」で出る)
   status: testing
   privacy_url: /privacy/monochro/
   source:
