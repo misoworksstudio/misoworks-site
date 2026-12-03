@@ -79,6 +79,9 @@ assets/blog/           記事の画像
 - GitHub Pages が対応していない Jekyll プラグインを足さない(足すならユーザーと相談。基本は足さない)
 - git の commit・push はユーザーに頼まれたときだけ
 
+## ハブのやることリスト
+- サイトを直したら、ハブの `やることリスト.md`(`E:\ゲーム開発\_hub\やることリスト.md`)も直す(終わったものに `[x]`・新しいやることを足す)。2026-12-03 ユーザー「やることリストは常に更新してほしい」
+
 ## GitHub に送る(git)
 - このフォルダは git で `https://misoworksstudio@github.com/misoworksstudio/misoworks-site.git`(ブランチ `main`)とつないである(2026-12-02)。push すると GitHub Pages が自動で組み立てる
 - **commit・push はユーザーに「上げて」と頼まれたときだけ。** 送る前に下の「動作確認」(build と check)を通す。送ったあと、GitHub Actions の結果と公開ページを確かめて報告する
