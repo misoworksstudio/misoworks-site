@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Pure Blocks を公開しました"
+title: "Pure Blocksを公開しました"
 category: お知らせ
 summary: "ブロックパズル「Pure Blocks」を Google Play で公開しました。"
 ---
