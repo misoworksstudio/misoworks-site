@@ -65,11 +65,12 @@
     privacy_policy: docs/privacy_policy.md
     privacy_policy_en: docs/privacy_policy_en.md
 
-# Monochro: クローズドテストの準備中(2026-12-03 から)。ページ /apps/monochro/ はあるが、一覧には出さない(listed: false)。
-# 2026-12-03 ユーザー決定「テストが始まってから一覧に出す」→ クローズドテストが始まったら listed: false の行を消す(status は testing のまま)
+# Monochro: 2026-12-05 にクローズドテストを審査に送った。同じ日にユーザーの依頼で一覧に出した(「クローズドテスト中」)。
+# ストアの名前は「Monochro - Memory Puzzle」(日本語は「Monochro - 記憶力ゲーム」)。サイトの名前は「Monochro」のまま。
+# HARD モードは公開を通して告知しない決まり。サイトにも HARD の名前・画面を出さない。
+# 一般公開の申請をしたら coming_soon(配信準備中)、公開されたら released に。
 - id: monochro
   name: Monochro
-  listed: false
   tagline: 白と黒だけでできた、シンプルな記憶ゲーム
   # 元: Monochro\docs\store_listing\ja.md(2026-12-03 に写した)。HARD モードのことは書かない(予告なしに出す、とユーザーが決めているため)
   description: |
