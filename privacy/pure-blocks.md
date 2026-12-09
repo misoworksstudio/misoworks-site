@@ -1,6 +1,8 @@
 ---
 # Pure Blocks のプライバシーポリシー
-# ★原本は PureBlocks\docs\privacy_policy.md(日本語)と privacy_policy_en.md(英語)。note 版も同じ内容。中身はそこから写したもので、ここで勝手に書き足さない。
+# ★原本は PureBlocks\docs\privacy_policy.md(日本語)と privacy_policy_en.md(英語)。中身はそこから写したもので、ここで勝手に書き足さない。
+#   note 版(https://note.com/misoworksstudio/n/na3d6340e6c7b)は 2026-12-04 から、このページへの案内だけ(本文はない)。
+#   2026-12-09 改定: バージョン 11 でランキング(Google Play ゲームズ サービス)を入れたため、2. (4) と 4. の 1 行と最終改定日を足した。
 #   原本が変わったら、python _tools/sync_from_games.py が知らせるので、同じように直してから --mark-synced する。
 #   広告・データの収集・外部サービスについて、原本と違うことは絶対に書かない。
 # アプリを増やすときは、このファイルをコピーして title・permalink・description・app_id を書き換え、本文をそのアプリの原本から写す。
@@ -11,12 +13,7 @@ app_id: pure-blocks
 description: スマートフォン向けゲームアプリ「Pure Blocks」のプライバシーポリシーです。
 ---
 
-<!--
-  移行期間: Play Console とアプリの中のプライバシーポリシーの URL は、まだ note 版を指している。
-  このページに切り替えたら、下の「note でも公開しています」の段落は消してよい(note 版は、しばらく残しておく)。
--->
-<p class="notice">同じ内容を note でも公開しています: <a href="https://note.com/misoworksstudio/n/na3d6340e6c7b" target="_blank" rel="noopener">note 版のプライバシーポリシー</a><br>
-English version: <a href="#english">Pure Blocks Privacy Policy (English)</a></p>
+<p class="notice">English version: <a href="#english">Pure Blocks Privacy Policy (English)</a></p>
 
 MisoWorks(以下「運営者」)は、スマートフォン向けゲームアプリ「Pure Blocks」(以下「本アプリ」)における利用者の情報の取り扱いについて、以下のとおり定めます。
 
@@ -55,6 +52,15 @@ Google による情報の取り扱いについては、以下をご覧くださ�
 
 広告削除の購入は Google Play の決済サービスを通じて行われます。クレジットカード情報などの支払い情報は Google が管理し、運営者が取得することはありません。運営者は、広告削除を購入済みかどうかの情報のみを利用します。
 
+### (4) ランキング(Google Play ゲームズ サービス)
+
+本アプリは、ハイスコアのランキングに Google Play ゲームズ サービスを利用しています。
+
+- Google Play ゲームにログインしている場合、ハイスコアを Google Play ゲームズ サービスに送り、ランキングに表示します。
+- ランキングでは、Google Play ゲームのプロフィール(ゲーマー名・アバター)がほかのプレイヤーに表示されます。プロフィールの公開範囲は、Google Play ゲームの設定で変えられます。
+- Google Play ゲームにログインしなくても、本アプリは遊べます。
+- Google Play ゲームズ サービスによる情報の取り扱いについては、[Google のプライバシーポリシー](https://policies.google.com/privacy)をご覧ください。
+
 ## 3. 広告のパーソナライズと同意
 
 欧州経済領域(EEA)・英国・スイスなど、法令で同意が必要な地域にお住まいの方には、広告や分析のための情報利用について、本アプリ内で同意を確認します。同意の内容は、本アプリの設定画面にある「プライバシー設定」からいつでも変更できます(このボタンは同意が必要な地域の方にのみ表示されます)。
@@ -65,6 +71,7 @@ Google による情報の取り扱いについては、以下をご覧くださ�
 
 - 端末内に保存された情報は、本アプリをアンインストールすると削除されます。
 - Google Analytics for Firebase で取得された情報は、運営者が設定した保存期間(2 か月)を過ぎると自動的に削除されます。
+- ランキングに送られた情報は、Google Play ゲームのプロフィールまたは Google アカウントから削除できます。
 - 取得された情報の削除をご希望の場合は、第 7 条の連絡先までお問い合わせください。
 
 ## 5. お子さまの利用について
@@ -82,7 +89,8 @@ Google による情報の取り扱いについては、以下をご覧くださ�
 - 運営者: MisoWorks
 - 連絡先: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a>
 
-制定日: 2026 年 11 月 10 日
+制定日: 2026 年 11 月 10 日<br>
+最終改定日: 2026 年 12 月 9 日(ランキングを追加)
 
 <hr>
 
@@ -127,6 +135,15 @@ The collected information is used for statistical analysis and is not used to id
 
 Purchases of ad removal are made through Google Play's payment service. Payment information such as credit card details is managed by Google, and the Operator does not obtain it. The Operator uses only the information on whether ad removal has been purchased.
 
+#### (4) Leaderboard (Google Play Games Services)
+
+The App uses Google Play Games Services for its high score leaderboard.
+
+- If you are signed in to Google Play Games, your high score is sent to Google Play Games Services and shown on the leaderboard.
+- On the leaderboard, your Google Play Games profile (gamer name and avatar) is shown to other players. You can change who can see your profile in the Google Play Games settings.
+- You can play the App without signing in to Google Play Games.
+- For how Google Play Games Services handles information, please see [Google's Privacy Policy](https://policies.google.com/privacy).
+
 ### 3. Ad personalization and consent
 
 For users in the European Economic Area (EEA), the United Kingdom, Switzerland and other regions where consent is required by law, the App asks for your consent to the use of information for ads and analytics. You can change your choice at any time from "Privacy settings" on the App's settings screen (this button is shown only to users in regions where consent is required).
@@ -137,6 +154,7 @@ You can also reset or delete your advertising ID from your device's settings (fo
 
 - Information stored on your device is deleted when you uninstall the App.
 - Information collected by Google Analytics for Firebase is automatically deleted after the retention period set by the Operator (2 months).
+- Information sent to the leaderboard can be deleted from your Google Play Games profile or your Google Account.
 - If you would like the information collected about you to be deleted, please contact us using the contact details in Section 7.
 
 ### 5. Children's use
@@ -154,6 +172,7 @@ For inquiries about this policy, please contact:
 - Operator: MisoWorks
 - Contact: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a>
 
-Effective date: November 10, 2026
+Effective date: November 10, 2026<br>
+Last updated: December 9, 2026 (added the leaderboard)
 
 <p class="back-link"><a href="{{ '/privacy/' | relative_url }}">&larr; MisoWorks のプライバシーポリシー(共通)へ</a></p>
