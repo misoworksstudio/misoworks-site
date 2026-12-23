@@ -66,12 +66,12 @@
 
 # Monochro: 2026-12-05 クローズドテスト → 2026-12-23 に製品版 1.0.6 を公開。
 # ストアの名前は「Monochro - Memory Puzzle」(日本語は「Monochro - 記憶力ゲーム」)。サイトの名前は「Monochro」のまま。
-# HARD モードは公開を通して告知しない決まり。サイトにも HARD の名前・画面を出さない。
+# 告知しない内容があるので、説明や画像を変えるときは Monochro の CLAUDE.md の決まりを見る
 # 一般公開の申請をしたら coming_soon(配信準備中)、公開されたら released に。
 - id: monochro
   name: Monochro
   tagline: 白と黒だけでできた、シンプルな記憶ゲーム
-  # 元: Monochro\docs\store_listing\ja.md(2026-12-03 に写した)。HARD モードのことは書かない(予告なしに出す、とユーザーが決めているため)
+  # 元: Monochro\docs\store_listing\ja.md(2026-12-03 に写した)。告知しない内容の決まりは Monochro の CLAUDE.md を見る
   description: |
     Monochro は、白と黒だけでできた、シンプルな記憶ゲームです。
 
