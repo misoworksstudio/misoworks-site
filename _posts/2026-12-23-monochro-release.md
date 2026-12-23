@@ -13,6 +13,6 @@ summary: "白と黒だけの記憶ゲーム「Monochro」を Google Play で公�
 
 テスト開始直後はアプリが落ちる不具合に悩まされましたが、無事に改善することができて良かったです。
 
-テスターの皆さん、ご協力ありがとうございました！テスト時の起動画面のUIを大幅に改善しているのでぜひ楽しんでいただきたいです！
+テスターの皆さん、ご協力ありがとうございました。トップ画面のUIを大幅に改善しているので製品版も遊んでみてね！
 
 [Monochro の紹介ページ]({{ '/apps/monochro/' | relative_url }}) ・ [Google Play で見る](https://play.google.com/store/apps/details?id=com.misoworks.monochro)
