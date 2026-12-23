@@ -7,6 +7,7 @@
 # SNS を増やすとき: 「- id:」から 5 行をまるごとコピーして下に足し、go/ フォルダにも中継のページを足す(Claude Code に頼む)
 # SNS をやめるとき: その 5 行を消す。go/ の中継のページは消さない(ゲームの中のボタンが、サイトのトップへ移るようになる)
 #
+# hidden: true … サイトの一覧(トップの SNS・フッター・リンクのページ)に出さない。中継のページ(/go/<id>/)は動いたまま
 # id … 中継のページの URL(/go/<id>/)に使う名前。ゲームの中のボタンに入っているので、絶対に変えない
 #      アカウント名(url・handle)が変わったときは、url と handle だけを直す → 全部のゲームのボタンの行き先も変わる
 
@@ -22,12 +23,14 @@ sns:
     description: 新作やアップデートのお知らせ
 
   - id: instagram
+    hidden: true   # 2026-12-23 ユーザー決定: サイトの表示からは外す。中継のページ /go/instagram/ は、ゲームの中のボタンがなくなるまで残す
     name: Instagram
     url: https://www.instagram.com/misoworks.studio/
     handle: "@misoworks.studio"
     description: ゲームの画面や短い動画
 
   - id: note
+    hidden: true   # 2026-12-23 ユーザー決定: サイトの表示からは外す。中継のページ /go/note/ は、ゲームの中のボタンがなくなるまで残す
     name: note
     url: https://note.com/misoworksstudio
     handle: misoworksstudio

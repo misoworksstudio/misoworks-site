@@ -1,6 +1,7 @@
 {%- comment -%} SNS のリンク一覧(トップページとリンクページで使う)。中身は _data/links.yml {%- endcomment -%}
 <ul class="link-list">
   {%- for s in site.data.links.sns %}
+      {%- if s.hidden %}{% continue %}{% endif %}
   <li>
     <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
     <span class="muted">{{ s.handle }}{% if s.description %} — {{ s.description }}{% endif %}</span>
