@@ -39,16 +39,6 @@ layout: default
     </div>
   </section>
 
-  {%- if app.features %}
-  <section class="section">
-    <h2 class="section-title">特徴</h2>
-    <ul class="feature-list">
-      {%- for f in app.features %}
-      <li>{{ f }}</li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endif %}
 
   <div class="cta">
     {%- assign play_size = "large" %}
