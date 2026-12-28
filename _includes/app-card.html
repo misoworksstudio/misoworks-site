@@ -13,7 +13,7 @@
   {%- if app.screenshots %}
   <div class="shots shots--row">
     {%- for shot in app.screenshots limit: 3 %}
-    <img src="{{ shot | relative_url }}"{% if app.shot_ratio %} style="aspect-ratio: {{ app.shot_ratio }}"{% endif %} alt="{{ app.name }} の画面 {{ forloop.index }}" width="1080" height="1920" loading="lazy">
+    <img src="{{ shot | relative_url }}"{% if app.shot_ratio %} style="aspect-ratio: {{ app.shot_ratio }}"{% endif %} alt="{{ app.name }} の紹介画像 {{ forloop.index }}" width="1080" height="1920" loading="lazy">
     {%- endfor %}
   </div>
   {%- endif %}

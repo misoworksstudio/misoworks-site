@@ -43,12 +43,13 @@
 
     PC のブラウザで、ダウンロードなしですぐに遊べます。操作はキーボードです。
   icon: /assets/apps/credit-breaker/icon.png
-  shot_ratio: 9 / 14
+  # 画面写真は PV(docs/sns/pv_15s.mp4)から取り出した 5 枚(2026-12-29 ユーザー「PV の写真でいいよ」)。帯の文字(「避けろ。」など)はゲームの画面には出ない
   screenshots:
     - /assets/apps/credit-breaker/screenshot-1.png
     - /assets/apps/credit-breaker/screenshot-2.png
     - /assets/apps/credit-breaker/screenshot-3.png
     - /assets/apps/credit-breaker/screenshot-4.png
+    - /assets/apps/credit-breaker/screenshot-5.png
   web_url: https://misoworksstudio.github.io/credit-breaker/
   google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.creditbreaker
   status: web_only
