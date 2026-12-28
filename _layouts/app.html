@@ -27,7 +27,7 @@ layout: default
   {%- if app.screenshots %}
   <div class="shots shots--gallery" aria-label="スクリーンショット">
     {%- for shot in app.screenshots %}
-    <img src="{{ shot | relative_url }}" alt="{{ app.name }} の画面 {{ forloop.index }}" width="1080" height="1920"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
+    <img src="{{ shot | relative_url }}"{% if app.shot_ratio %} style="aspect-ratio: {{ app.shot_ratio }}"{% endif %} alt="{{ app.name }} の画面 {{ forloop.index }}" width="1080" height="1920"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
     {%- endfor %}
   </div>
   {%- endif %}
