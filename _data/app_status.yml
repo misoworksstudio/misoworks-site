@@ -9,6 +9,7 @@
 #   testing     … Google Play のクローズドテスト中
 #   coming_soon … 製品版の審査中(審査が通って、公開を待っているときも)
 #   released    … Google Play で公開中(「Google Play で入手」のボタンが出る)
+#   web_only    … PC のブラウザ版だけ公開中で、Android 版はまだ(2026-12-29。Credit Breaker)。web_url のボタンが出る
 
 testing:
   label: クローズドテスト中
@@ -20,3 +21,7 @@ coming_soon:
 
 released:
   label: 公開中
+
+web_only:
+  label: PC ブラウザ版
+  note: Android 版は準備中です。

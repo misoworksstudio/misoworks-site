@@ -15,6 +15,7 @@
 #   icon            … アイコン画像の場所(正方形。512×512 くらい)
 #   screenshots     … スクリーンショットの場所(縦長。何枚でもよい。上から順に表示。トップには最初の 3 枚)
 #   google_play_url … Google Play のページの URL
+#   web_url         … ブラウザで遊べる版の URL(あれば「PC のブラウザで遊ぶ」のボタンが出る)
 #   status          … testing(クローズドテスト中)/ coming_soon(配信準備中)/ released(公開中)。表示の言葉は _data/app_status.yml
 #   privacy_url     … プライバシーポリシーのページ(サイト内なら / から始める)
 #   listed          … false にすると、トップとアプリ一覧に出さない(ポリシーのページだけ先に作るとき。公開の準備ができたら消す)
@@ -27,6 +28,25 @@
 #     privacy_policy_en … プライバシーポリシーの原本(英語。サイト版の後半の English の元)
 #
 # 並び順: **新しいゲームほど上**(2026-12-23 ユーザー決定)。サイトのトップとアプリ一覧は、この順に並ぶ
+
+# Credit Breaker: 2026-12-29 に PC ブラウザ版(Ver. 1.0.0・無料・広告なし)を公開。スマホで開くと案内だけが出る。
+# Android 版はまだ(TOEIC のあとクローズドテスト)。そのときは status を testing に変え、privacy_url と google_play_url を使う。
+# 題名は「CREDIT BREAKER」だが、文の中では「Credit Breaker」と書く(2026-12-27 ユーザー)。
+- id: credit-breaker
+  name: Credit Breaker
+  tagline: エンドロールを撃ち壊す弾幕アクション
+  # 元: Credit Breaker のチャンネルからの説明文(2026-12-29)
+  description: |
+    流れてくるエンドロールの名前を撃ち壊し、弾を避けながら最後まで見届ける弾幕アクションです。
+
+    PC のブラウザで、ダウンロードなしですぐに遊べます。操作はキーボードです。
+  icon: /assets/apps/credit-breaker/icon.png
+  web_url: https://misoworksstudio.github.io/credit-breaker/
+  google_play_url: https://play.google.com/store/apps/details?id=com.misoworks.creditbreaker
+  status: web_only
+  source:
+    folder: CreditBreaker
+    icon: assets/icon.png
 
 # Monochro: 2026-12-05 クローズドテスト → 2026-12-23 に製品版 1.0.6 を公開。
 # ストアの名前は「Monochro - Memory Puzzle」(日本語は「Monochro - 記憶力ゲーム」)。サイトの名前は「Monochro」のまま。

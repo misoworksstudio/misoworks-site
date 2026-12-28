@@ -1,14 +1,22 @@
 {%- comment -%}
-  Google Play へのボタン。使う前に assign で変数 app にアプリを入れておく。
+  遊ぶボタン。使う前に assign で変数 app にアプリを入れておく。
   大きいボタンにしたいときは、先に assign で変数 play_size に "large" を入れる。
-  公開前(クローズドテスト中・配信準備中)は押せない表示にする。言葉は _data/app_status.yml
+  web_url があるアプリ: 「PC のブラウザで遊ぶ」を出す(2026-12-29 から。Credit Breaker)。
+  Google Play: 公開中なら「Google Play で入手」。公開前(クローズドテスト中・配信準備中)は押せない表示。
+  web_only(PC 版だけ公開中)のときは、押せないボタンは出さず、ページの説明の一言(app_status.yml の note)で伝える。
 {%- endcomment -%}
+{%- if app.web_url -%}
+<a class="btn-play{% if play_size == 'large' %} btn-play--large{% endif %}" href="{{ app.web_url }}" target="_blank" rel="noopener">
+  <svg class="btn-play__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.5.5 0 0 0 .76.43l14-8.5a.5.5 0 0 0 0-.86l-14-8.5A.5.5 0 0 0 5 3.5z"/></svg>
+  <span>PC のブラウザで遊ぶ</span>
+</a>
+{%- endif -%}
 {%- if app.status == "released" and app.google_play_url -%}
 <a class="btn-play{% if play_size == 'large' %} btn-play--large{% endif %}" href="{{ app.google_play_url }}" target="_blank" rel="noopener">
   <svg class="btn-play__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.5.5 0 0 0 .76.43l14-8.5a.5.5 0 0 0 0-.86l-14-8.5A.5.5 0 0 0 5 3.5z"/></svg>
   <span>Google Play で入手</span>
 </a>
-{%- else -%}
+{%- elsif app.status != "web_only" -%}
 {%- assign st = site.data.app_status[app.status] -%}
 <span class="btn-play btn-play--disabled{% if play_size == 'large' %} btn-play--large{% endif %}">{{ st.label | default: '配信準備中' }}</span>
 {%- endif -%}
