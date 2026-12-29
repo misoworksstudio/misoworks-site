@@ -1,7 +1,9 @@
 ---
 # Monochro のプライバシーポリシー
 # ★原本は Monochro\docs\privacy_policy.md(日本語)と privacy_policy_en.md(英語)。そこから写したもので、ここで勝手に書き足さない。
-#   Monochro は計測(Firebase)を使っていないので、Pure Blocks と違って (2) 利用状況の分析 がない。
+#   Monochro は計測(Firebase)を使っていないので、Pure Blocks と違って利用状況の分析がない。
+#   2026-12-29 改定: 版 1.1.0 でランキング(Google Play ゲーム)を入れたため、1. の 2 文・2. (3)・4. の 1 行・改定日を足した(原本どおり)。
+#   本文は原本から自動で写した(コメントは載せない)。
 #   Firebase を入れたら、ゲームの原本が先に直る → sync_from_games.py が知らせる → ここも同じように直す。
 #   原本のメモ「制定日は、公開する日に合わせて直す」: 公開の日が決まったら、原本を直してもらってから、ここも直す。
 layout: page
@@ -17,9 +19,9 @@ MisoWorks(以下「運営者」)は、スマートフォン向けゲームアプ
 
 ## 1. 本アプリが端末内に保存する情報
 
-本アプリは、ハイスコア(到達したステージ)、設定(サウンドのオンオフ)、広告削除の購入状態、遊んだゲームの数、広告に関する同意の確認状況を、お使いの端末内に保存します。これらの情報は運営者のサーバーには送信されません。本アプリをアンインストールすると削除されます。
+本アプリは、ハイスコア(到達したステージ)、設定(サウンドのオンオフ)、広告削除の購入状態、遊んだゲームの数、広告に関する同意の確認状況、ランキングに送った点数を、お使いの端末内に保存します。これらの情報は運営者のサーバーには送信されません(ランキングについては第 2 条 (3) をご覧ください)。本アプリをアンインストールすると削除されます。
 
-本アプリには会員登録やログインの機能はなく、氏名・メールアドレス・電話番号などを入力していただくことはありません。
+本アプリには運営者への会員登録の機能はなく、氏名・メールアドレス・電話番号などを入力していただくことはありません。
 
 ## 2. 外部サービスによる情報の取得
 
@@ -41,6 +43,15 @@ Google による情報の取り扱いについては、以下をご覧くださ�
 
 広告削除の購入は Google Play の決済サービスを通じて行われます。クレジットカード情報などの支払い情報は Google が管理し、運営者が取得することはありません。運営者は、広告削除を購入済みかどうかの情報のみを利用します。
 
+### (3) ランキング(Google Play ゲーム)
+
+Google Play ゲームにログインしている場合、本アプリはベストスコアの合計を Google Play ゲームズ サービスに送り、ランキングに表示します。ランキングでは、Google Play ゲームのプロフィール(ゲーマー名・アバター)がほかのプレイヤーに表示されます。ログインしなくても本アプリは遊べます。
+
+- 取得される情報: Google Play ゲームのプロフィール(ゲーマー名・アバター・プレイヤー ID)、スコア、Google のサービスの安定性のための分析・診断情報
+- 利用目的: ランキングの表示と、サービスの維持・改善
+
+Google Play ゲームでの情報の取り扱いは、Google のプライバシーポリシー(上記)に従います。
+
 ## 3. 広告のパーソナライズと同意
 
 欧州経済領域(EEA)・英国・スイスなど、法令で同意が必要な地域にお住まいの方には、広告のための情報利用について、本アプリ内で同意を確認します。同意の内容は、本アプリの設定画面にある「プライバシー設定」からいつでも変更できます(この項目は同意が必要な地域の方にのみ表示されます)。
@@ -50,6 +61,7 @@ Google による情報の取り扱いについては、以下をご覧くださ�
 ## 4. 情報の保存期間と削除
 
 - 端末内に保存された情報は、本アプリをアンインストールすると削除されます。
+- ランキングの情報は、Google Play ゲームのプロフィールや Google アカウントの設定から削除できます。
 - 取得された情報の削除をご希望の場合は、第 7 条の連絡先までお問い合わせください。
 
 ## 5. お子さまの利用について
@@ -67,7 +79,8 @@ Google による情報の取り扱いについては、以下をご覧くださ�
 - 運営者: MisoWorks
 - 連絡先: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a>
 
-制定日: 2026 年 11 月 20 日
+制定日: 2026 年 11 月 20 日<br>
+改定日: 2026 年 12 月 29 日(ランキングの追加)
 
 <hr>
 
@@ -77,9 +90,9 @@ MisoWorks (the "Operator") sets out below how users' information is handled in t
 
 ### 1. Information the App stores on your device
 
-The App stores the following information on your device: your high score (the stage you reached), settings (sound on/off), whether you have purchased ad removal, the number of games you have played, and whether consent for ads has been checked. This information is not sent to the Operator's servers. It is deleted when you uninstall the App.
+The App stores the following information on your device: your high score (the stage you reached), settings (sound on/off), whether you have purchased ad removal, the number of games you have played, whether consent for ads has been checked, and the score sent to the leaderboard. This information is not sent to the Operator's servers (for the leaderboard, see Section 2 (3)). It is deleted when you uninstall the App.
 
-The App has no registration or login feature, and you are never asked to enter your name, email address, phone number or similar information.
+The App has no registration with the Operator, and you are never asked to enter your name, email address, phone number or similar information.
 
 ### 2. Information collected by external services
 
@@ -101,6 +114,15 @@ For how Google handles information, please see the following.
 
 Purchases of ad removal are made through Google Play's payment service. Payment information such as credit card details is managed by Google, and the Operator does not obtain it. The Operator uses only the information on whether ad removal has been purchased.
 
+#### (3) Leaderboard (Google Play Games)
+
+If you are signed in to Google Play Games, the App sends the total of your best scores to Google Play Games Services and shows it on a leaderboard. On the leaderboard, your Google Play Games profile (gamer name and avatar) is shown to other players. You can play the App without signing in.
+
+- Information collected: your Google Play Games profile (gamer name, avatar and player ID), your score, and analytics and diagnostic information used for the stability of Google's service
+- Purposes of use: showing the leaderboard, and maintaining and improving the service
+
+Google handles information in Google Play Games according to the Google Privacy Policy (linked above).
+
 ### 3. Ad personalization and consent
 
 For users in the European Economic Area (EEA), the United Kingdom, Switzerland and other regions where consent is required by law, the App asks for your consent to the use of information for ads. You can change your choice at any time from "Privacy settings" on the App's settings screen (this item is shown only to users in regions where consent is required).
@@ -110,6 +132,7 @@ You can also reset or delete your advertising ID from your device's settings (fo
 ### 4. Retention period and deletion
 
 - Information stored on your device is deleted when you uninstall the App.
+- Leaderboard information can be deleted from your Google Play Games profile or your Google Account settings.
 - If you would like the information collected about you to be deleted, please contact us using the contact details in Section 7.
 
 ### 5. Children's use
@@ -127,6 +150,7 @@ For inquiries about this policy, please contact:
 - Operator: MisoWorks
 - Contact: <a href="mailto:{{ site.data.links.email }}">{{ site.data.links.email }}</a>
 
-Effective date: November 20, 2026
+Effective date: November 20, 2026<br>
+Last updated: December 29, 2026 (leaderboard added)
 
 <p class="back-link"><a href="{{ '/privacy/' | relative_url }}">&larr; MisoWorks のプライバシーポリシー(共通)へ</a></p>
