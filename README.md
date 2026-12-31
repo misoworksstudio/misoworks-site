@@ -1,6 +1,6 @@
 # MisoWorks 公式サイト
 
-MisoWorks(個人の Android ゲーム開発)の公式サイトです。
+MisoWorks(個人のゲーム開発)の公式サイトです。
 GitHub Pages という無料のしくみで公開します。サイトの組み立ては GitHub が自動でやるので、**ファイルを直して GitHub に上げるだけ**で更新できます。
 
 - 公開したときの URL: `https://(GitHubのアカウント名).github.io/misoworks-site/`
