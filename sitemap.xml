@@ -1,7 +1,7 @@
 ---
 # 検索エンジン(Google など)に、このサイトのページの一覧を知らせるファイル。手で直さなくてよい
 # ページや記事が増えると、自動で増える。載せたくないページは front matter に sitemap: false か noindex: true を書く
-# 中継のページ(layout: redirect)・404 は自動で外す
+# 中継のページ(layout: redirect)・404・assets の中(style.css など)は自動で外す
 layout: null
 permalink: /sitemap.xml
 sitemap: false
@@ -9,7 +9,7 @@ sitemap: false
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.pages %}
-{%- if p.sitemap == false or p.noindex or p.layout == "redirect" or p.url == "/404.html" %}{% continue %}{% endif %}
+{%- if p.sitemap == false or p.noindex or p.layout == "redirect" or p.url == "/404.html" or p.url contains "/assets/" %}{% continue %}{% endif %}
   <url><loc>{{ p.url | absolute_url }}</loc></url>
 {%- endfor %}
 {%- for post in site.posts %}
