@@ -85,6 +85,9 @@ def make_env(config):
         fmt = fmt.replace("%-m", str(d.month)).replace("%-d", str(d.day))
         return d.strftime(fmt)
 
+    def date_to_xmlschema(v):
+        return to_dt(v).isoformat()
+
     def where(seq, key, value):
         return [x for x in (seq or []) if isinstance(x, dict) and x.get(key) == value]
 
@@ -96,7 +99,8 @@ def make_env(config):
         return lambda _ctx, *args, **kwargs: f(*args, **kwargs)
 
     for name, f in [("relative_url", relative_url), ("absolute_url", absolute_url), ("date", date),
-                    ("where", where), ("markdownify", markdownify)]:
+                    ("where", where), ("markdownify", markdownify),
+                    ("date_to_xmlschema", date_to_xmlschema)]:
         env.filters[name] = wrap(f)
     return env
 
@@ -142,7 +146,8 @@ def build(out):
         p["next"] = posts[i - 1] if i > 0 else None          # 新しい記事
         p["previous"] = posts[i + 1] if i + 1 < len(posts) else None  # 古い記事
 
-    site = dict(config, data=data, posts=posts, time=dt.datetime.now(JST))
+    pages = []  # site.pages(下で集めてから組み立てる。sitemap.xml が使う)
+    site = dict(config, data=data, posts=posts, pages=pages, time=dt.datetime.now(JST))
     excludes = set(config.get("exclude") or [])
 
     def render_page(page, body, ext):
@@ -176,6 +181,7 @@ def build(out):
         p["content"] = None
         write(p["url"], render_page(page, p["_body"], p["_ext"]))
 
+    todo = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         rel_dir = os.path.relpath(dirpath, ROOT)
         dirnames[:] = [d for d in dirnames if not d.startswith(("_", "."))]
@@ -186,7 +192,7 @@ def build(out):
             rel = os.path.normpath(os.path.join(rel_dir, name)).replace(os.sep, "/")
             ext = name.rsplit(".", 1)[-1].lower()
             fm = None
-            if ext in ("html", "md", "markdown"):
+            if ext in ("html", "md", "markdown", "xml", "txt"):
                 fm, body = split_front_matter(read(src))
             if fm is None:
                 os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
@@ -199,8 +205,11 @@ def build(out):
                     url = url[: -len("index.html")]
                 elif ext in ("md", "markdown"):
                     url = url.rsplit(".", 1)[0] + ".html"
-            page = dict(fm, url=url)
-            write(url, render_page(page, body, ext))
+            page = dict(fm, url=url, path=rel)
+            pages.append(page)
+            todo.append((page, body, ext))
+    for page, body, ext in todo:
+        write(page["url"], render_page(page, body, ext))
     print("組み立てた:", dest)
 
 

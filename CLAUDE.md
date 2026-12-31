@@ -40,6 +40,7 @@ blog/index.html        記事一覧 / blog/news/・blog/devlog/ … カテゴリ
 links/index.html       リンク集
 privacy/index.md       共通のプライバシーポリシー / privacy/<id>.md … アプリごと
 404.html
+sitemap.xml            検索エンジン用のページの一覧(site.pages と記事から自動。載せないページは front matter に sitemap: false。noindex・redirect・404 は自動で外す)。robots.txt は一番上の場所(misoworksstudio.github.io)にある
 go/<sns の id>.html  SNS の中継のページ(/go/x/ など。ゲームの中の SNS ボタンが開く。行き先は links.yml。_layouts/redirect.html)
 assets/css/style.css   見た目(色は :root の変数)
 assets/apps/<id>/      アプリのアイコンとスクリーンショット
